@@ -1,0 +1,58 @@
+name: Update feeds
+
+# Refreshes the three "While you were asleep" panels every hour, 7am to 11pm UK time,
+# checks the data, and publishes only if the check passes.
+on:
+  # schedule:
+    # GitHub schedules run in UTC. This covers 7am-11pm UK in both winter and summer time.
+    # - cron: '13 6-22 * * *'
+    workflow_dispatch: {}   # the "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write   # commit the updated data
+  pages: write      # ask GitHub Pages to republish
+
+concurrency:
+  group: update-feeds
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the Anthropic client
+        run: pip install --quiet 'anthropic>=0.40'
+
+      - name: Look for new items
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 scripts/update_feeds.py
+
+      - name: Check every data file
+        run: python3 scripts/check_data.py
+
+      - name: Commit and publish
+        run: |
+          if git diff --quiet -- data; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name  "feed-updater"
+          git config user.email "feed-updater@users.noreply.github.com"
+          git add data
+          git commit -m "Update feeds $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git pull --rebase --quiet
+          git push
+
+      - name: Ask GitHub Pages to republish
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
