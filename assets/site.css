@@ -95,3 +95,6 @@ button, select, input { font: inherit; color: inherit; }
 .wrs-plate figcaption a { color: #1b1a17; text-decoration: underline; text-underline-offset: 2px; }
 .wrs-plate { max-width: 400px; justify-self: start; }
 .wrs-plate-img img { font-size: 12px; color: #4a463d; }
+
+.wrs-why { grid-template-columns: minmax(0, 1fr); }
+.wrs-why-text, .wrs-why-text p { max-width: none; }

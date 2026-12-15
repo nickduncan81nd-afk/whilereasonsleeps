@@ -1,0 +1,56 @@
+{
+ "rows": [
+  {
+   "id": "asleep-capability",
+   "panel": "Capability",
+   "date": "2026-12-12",
+   "headline": "OpenAI's AI writes proofs of the extended Riemann hypothesis and the abc conjecture",
+   "what": "OpenAI posted twelve papers by an unnamed internal model claiming proofs of long-open problems in number theory, with machine-checkable proofs in Lean. Mathematicians at MIT and Waterloo re-ran the checks the same day, and every one passed.",
+   "why": "If they hold, an AI has settled questions mathematicians have worked on for over a century. The checks show the proofs are valid, but not yet that they prove what the papers claim. No mathematician has reviewed them.",
+   "status": "Machine-checked",
+   "basis": "Independent Lean checks passed (MIT, Waterloo); not peer-reviewed",
+   "source": "Andrew Sutherland, MIT",
+   "url": "https://math.mit.edu/~drew/erh/",
+   "ref": "",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "asleep-consequence",
+   "panel": "Consequence",
+   "date": "2026-12-02",
+   "headline": "Playtika to cut about 15% of staff, citing AI and weak revenue",
+   "what": "The games company's chief executive told staff that AI tools and agents have matured and are moving the firm to smaller teams. Playtika puts it alongside weak revenue across much of its games portfolio. About 375 jobs are affected, and the letter gives no dates or offices.",
+   "why": "A company is stating that AI changed how its work is done. AI is one of two reasons given, so the share of the cuts due to AI is not known.",
+   "status": "Reported claim",
+   "basis": "Company statement, reported by Calcalist",
+   "source": "Calcalist (Ctech), quoting the CEO's letter",
+   "url": "https://www.calcalistech.com/ctechnews/article/jvh0ft127",
+   "ref": "",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "asleep-incident",
+   "panel": "Incident",
+   "date": "2026-12-14",
+   "headline": "AI attack framework poisoned a software update used by hundreds of enterprises",
+   "what": "Attackers breached the host behind SerDia's update tool and pushed credential-stealing scripts, revising them seven times in under two hours. Microsoft says over 1,000 devices were affected and that an AI attack framework fully or partly automated the attack.",
+   "why": "A documented supply-chain attack that Microsoft assesses was automated by AI. How much data was taken has not been published.",
+   "status": "Confirmed",
+   "basis": "Evidence published; the AI role is Microsoft's assessment",
+   "source": "Microsoft Security Blog",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+   "ref": "deutz-serdia",
+   "checked": "2026-12-15"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Last checked",
+   "value": "2026-12-15T21:10:00Z"
+  },
+  {
+   "label": "Method",
+   "value": "Each panel holds the latest development that meets its test, picked independently. If nothing newer qualifies, the previous item stays with its own date. The three panels are not linked to one another."
+  }
+ ]
+}

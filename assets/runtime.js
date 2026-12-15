@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var DATASETS = ['incidents', 'wire', 'voices', 'models', 'capability', 'metrics', 'adoption', 'incident_rates', 'measures', 'deaths'];
+  var DATASETS = ['incidents', 'wire', 'voices', 'models', 'capability', 'metrics', 'adoption', 'incident_rates', 'measures', 'asleep'];
   var CHECK_EVERY_MS = 10 * 60 * 1000; // look for new data every 10 minutes
 
   var calcs = {};

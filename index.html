@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>While Reason Sleeps · The rise of superintelligence</title>
 <meta name="description" content="Tracking the rise of AI and its real-world consequences: frontier capability records, verified AI incidents, expert commentary and the model race. Every figure links to its source.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://images.metmuseum.org; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0d0d0f">
 <link rel="canonical" href="https://whilereasonsleeps.com/">
@@ -41,8 +41,17 @@
     <a href="#why" data-aw-nav>About</a>
   </nav>
 
+  <section class="aw-sec aw-asleep" id="asleep" aria-labelledby="as-h">
+    <div class="aw-sh-row">
+      <h2 class="aw-sh" id="as-h">While you were asleep</h2>
+      <span class="aw-ph-hint">the latest qualifying item in each category · the three are independent</span>
+    </div>
+    <div class="aw-asleep-grid dash-skeleton" data-draw="asleep" data-source="asleep"></div>
+  </section>
+
   <section class="aw-sec" id="overview" aria-labelledby="ov-h">
-    <h2 class="aw-sh" id="ov-h"><span class="aw-sn">01</span>Overview</h2>
+    <h2 class="aw-sh" id="ov-h"><span class="aw-sn">01</span>The bigger picture</h2>
+    <p class="aw-sub">Tracking the longer-term evolution of AI capabilities and consequences.</p>
     <div class="aw-statgroups" id="headline-numbers">
       <div class="aw-statgroup">
         <p class="aw-statgroup-k is-cap"><b>Capability</b> what AI can now do</p>
@@ -66,10 +75,10 @@
   <section class="aw-sec" id="capabilities" aria-labelledby="cap-h">
     <div class="aw-sh-row">
       <h2 class="aw-sh" id="cap-h"><span class="aw-sn">02</span>AI capabilities</h2>
-      <span class="aw-ph-hint">best score so far, by model release date · choose a measure</span>
+      <span class="aw-ph-hint">best score so far, by model release date · choose a measure to see its chart</span>
     </div>
     <div class="aw-captabs dash-skeleton" data-draw="cap-tabs" data-source="capSummary" role="group" aria-label="Capability measures"></div>
-    <div class="aw-panel aw-capview" id="capability-chart" data-embeddable>
+    <div class="aw-panel aw-capview" id="capability-chart" data-embeddable hidden>
       <div class="aw-chart is-cap dash-skeleton" data-draw="cap-chart" data-source="capability metrics"></div>
       <div class="aw-capinfo" data-draw="cap-info" data-source="metrics capSummary capability" aria-live="polite"></div>
     </div>
@@ -80,8 +89,7 @@
       <h2 class="aw-sh" id="inc-h"><span class="aw-sn">03</span>Incidents</h2>
       <span class="aw-ph-hint">all verified incidents, advisories and reports</span>
     </div>
-    <div class="aw-panel aw-life dash-skeleton" id="human-life" data-embeddable data-draw="human-life" data-source="deaths" role="region" aria-label="Human life: deaths officially attributed to AI."></div>
-    <div class="aw-panel aw-break dash-skeleton" id="breakdown" data-embeddable data-draw="breakdown" data-source="byCategory byMode bySeverity" role="group" aria-label="Breakdown of verified incidents by harm, AI’s role and severity."></div>
+    <div class="aw-panel aw-break dash-skeleton" id="breakdown" data-embeddable data-draw="breakdown" data-source="byCategory byMode bySeverity incidents" role="group" aria-label="Breakdown of verified incidents by harm, AI’s role and severity."></div>
 
     <div class="aw-duo" id="live-and-voices" style="margin-top: var(--cds-gap-md)">
       <div class="aw-panel" id="live-wire" data-embeddable>
@@ -191,19 +199,14 @@
   </section>
 
   <section class="wrs-why" id="why" aria-labelledby="why-h">
-    <figure class="wrs-plate">
-      <a class="wrs-plate-img" href="https://www.metmuseum.org/art/collection/search/338473" target="_blank" rel="noopener noreferrer">
-        <img src="https://images.metmuseum.org/CRDImages/dp/web-large/DP816992.jpg" width="680" height="954" loading="lazy" referrerpolicy="no-referrer" alt="Goya's etching: a man asleep at a desk, with owls and bats rising behind him and a lynx at his feet. The inscription on the desk reads El sueño de la razon produce monstruos.">
-      </a>
-      <figcaption><b>The sleep of reason produces monsters.</b> Francisco de Goya, <i>Los Caprichos</i>, plate 43, 1799. Etching and aquatint. Public domain.<br>Image: The Metropolitan Museum of Art, Gift of M. Knoedler &amp; Co., 1918 (18.64(43)). <a href="https://www.metmuseum.org/art/collection/search/338473" target="_blank" rel="noopener noreferrer">View at the Met ↗</a></figcaption>
-    </figure>
     <div class="wrs-why-text">
       <p class="wrs-why-k">About the name</p>
       <h2 id="why-h">While Reason Sleeps</h2>
-      <p>In Goya’s print a man has fallen asleep at his desk. Behind him, owls and bats rise out of the dark and a lynx watches.</p>
+      <p>In Goya’s print <em>The sleep of reason produces monsters</em> (<i>Los Caprichos</i>, plate 43, 1799), a man has fallen asleep at his desk. Behind him, owls and bats rise out of the dark and a lynx watches.</p>
       <p>A note written on the print, thought to be Goya’s own, says imagination abandoned by reason produces impossible monsters. United with reason, it is <em>the mother of the arts and the source of their wonders</em>.</p>
-      <p>AI may be the most powerful thing human imagination has made. Two centuries after Goya, <i>The Matrix</i> told the same story: people asleep while the machines they built run the world.</p>
-      <p class="wrs-last">This site keeps watch while we sleep. Every figure links to its source, and nothing is estimated.</p>
+      <p>AI may be the most powerful thing human imagination has made.</p>
+      <p class="wrs-last">This site doesn’t stand guard while reason sleeps, rather it observes the work of the creators and what follows from it.</p>
+      <p class="wrs-last">Every figure links to its source, and nothing is estimated.</p>
     </div>
   </section>
 
@@ -215,5 +218,6 @@
 <script src="assets/d3.v7.min.js"></script>
 <script src="assets/runtime.js"></script>
 <script src="assets/app.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "029eaf6a0892490b8c029511070663b5"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

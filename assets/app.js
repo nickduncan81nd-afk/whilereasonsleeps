@@ -131,6 +131,7 @@
   });
 
   const CATEGORIES = [
+    ['Loss of life', 'deaths a court or government investigation found AI caused or contributed to'],
     ['AI-assisted cyberattack', 'people using AI tools to hack or write malware'],
     ['Autonomous-agent security incident', 'AI agents attacking, or agents and their tools attacked'],
     ['Fraud and impersonation', 'deepfakes and AI-driven scams'],
@@ -149,7 +150,7 @@
   ];
   const SEV_LABEL = { 4: '4 · Severe', 3: '3 · Serious', 2: '2 · Moderate', 1: '1 · Limited' };
   const SEV_DESC = {
-    4: '10M+ people, ~$100M+, or national systems',
+    4: '10M+ people, ~$100M+, national systems, or loss of life',
     3: '10,000+ people, $1M+, or a major service',
     2: 'one organisation; under $1M',
     1: 'blocked, failed or no confirmed harm',
@@ -216,7 +217,7 @@
   dash.calc('byCategory', {
     inputs: ['incidents'],
     title: 'Items by harm category',
-    description: 'Number of items in each of the eight harm categories, including categories with none logged.',
+    description: 'Number of items in each of the nine harm categories, including categories with none logged.',
     fn: (incidents) => CATEGORIES.map(([c, desc]) => {
       const ds = incidents.filter((r) => r.category === c).map((r) => r.date).sort();
       return { category: c, description: desc, count: ds.length, first: ds[0] || '', last: ds[ds.length - 1] || '' };
@@ -830,7 +831,7 @@
     if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
     return a;
   }
-  AW.cap = AW.cap || 'metr_th2';
+  AW.cap = AW.cap || '';
   AW.vs = AW.vs || { cap: 'metr_th2', out: 'aiid_all', adopt: 'chatgpt_wau', range: '2024', lag: '0', view: 'panels' };
   if (AW.showAll == null) AW.showAll = false;
   ['category', 'mode', 'severity'].forEach((k) => { if (AW[k] == null) AW[k] = ''; });
@@ -881,14 +882,16 @@
 
   // ---- AI capabilities ----
   function pickCap(key) {
-    AW.cap = key; AW.capPoint = '';
+    AW.cap = AW.cap === key ? '' : key; AW.capPoint = '';
+    const view = document.getElementById('capability-chart');
+    if (view) view.hidden = !AW.cap;
     ['cap-tabs', 'cap-chart', 'cap-info'].forEach((n) => dash.draw(n));
   }
   dash.draw('cap-tabs', (el) => {
     const d = dash.data('capSummary');
     if (statusFill(el, d, 'the capability measures')) return;
     el.replaceChildren();
-    d.data.forEach((r) => {
+    d.data.filter((r) => r.status === 'available' && r.latest != null).forEach((r) => {
       const b = mk('button', 'aw-captab' + (r.status !== 'available' ? ' is-na' : ''));
       b.type = 'button';
       b.setAttribute('aria-pressed', String(AW.cap === r.key));
@@ -1362,15 +1365,26 @@
       if (t) { ev.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     });
   });
-  if ('IntersectionObserver' in window) {
+  {
+    // highlight the section whose heading has reached the top, just under the sticky bars
     const navs = [...document.querySelectorAll('.aw [data-aw-nav]')];
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        navs.forEach((a) => a.classList.toggle('is-on', a.getAttribute('href') === '#' + e.target.id));
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    navs.forEach((a) => { const t = document.getElementById((a.getAttribute('href') || '').slice(1)); if (t) io.observe(t); });
+    const targets = navs.map((a) => document.getElementById((a.getAttribute('href') || '').slice(1)));
+    let lock = 0;
+    const setOn = (i) => navs.forEach((a, k) => a.classList.toggle('is-on', k === i));
+    const spy = () => {
+      if (Date.now() < lock) return;
+      const nav = document.querySelector('.aw-nav');
+      const line = (nav ? nav.getBoundingClientRect().bottom : 0) + 140;
+      let on = -1;
+      targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= line) on = i; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) on = targets.length - 1;
+      setOn(on);
+    };
+    navs.forEach((a, i) => a.addEventListener('click', () => { setOn(i); lock = Date.now() + 900; setTimeout(spy, 950); }));
+    let ticking = false;
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; spy(); }); } }, { passive: true });
+    window.addEventListener('resize', spy);
+    spy();
   }
   document.querySelectorAll('.aw [data-aw-vs]').forEach((sel) => {
     const k = sel.getAttribute('data-aw-vs');
@@ -1542,43 +1556,39 @@
     el.append(vp);
   });
 
-  // ---- human life: deaths officially attributed to AI ----
-  dash.draw('human-life', (el) => {
-    const d = dash.data('deaths');
-    if (statusFill(el, d, 'the human life figures')) return;
+  // ---- while you were asleep: three independent latest items ----
+  dash.draw('asleep', (el) => {
+    const d = dash.data('asleep');
+    if (statusFill(el, d, 'the latest developments')) return;
     el.replaceChildren();
-    const rows = d.data.slice().sort((a, b) => b.date.localeCompare(a.date));
-    const total = d3.sum(rows, (r) => Number(r.people) || 0);
-    const meta = (l) => { const m = (d.meta || []).find((x) => x.label === l); return m ? m.value : ''; };
-    const left = mk('div', 'aw-life-l');
-    left.append(mk('span', 'aw-life-k', 'Human life'),
-      smark(mk('div', 'aw-life-big', String(total)), 'deaths', 'people'),
-      mk('p', 'aw-life-t', 'Official cause of death by AI'),
-      mk('p', 'aw-life-p', 'Deaths that a court or government investigation found an AI system caused or contributed to. All ' + rows.length + ' cases involve self-driving or driver-assist cars.'));
-    const ul = mk('ul', 'aw-life-list');
-    rows.forEach((r) => {
-      const li = mk('li');
+    const order = ['Capability', 'Consequence', 'Incident'];
+    const days = (s) => Math.max(0, Math.round((today0() - asDate(s)) / 864e5));
+    order.forEach((p) => {
+      const r = d.data.find((x) => x.panel === p);
+      if (!r) return;
+      const u = safeUrl(r.url);
+      const c = mk(u ? 'a' : 'div', 'aw-as' + (p === 'Capability' ? ' is-cap' : ''));
+      if (u) { c.href = u; c.target = '_blank'; c.rel = 'noopener noreferrer'; }
       const w = 'id=' + enc(r.id);
-      const when = mk('span', 'aw-life-d', fmtMonth(asDate(r.date)));
-      const what = mk('span', 'aw-life-w');
-      what.append(smark(mk('b', '', r.place + ' · ' + r.system), 'deaths', 'place', w), mk('br'),
-        smark(mk('span', '', r.finding + ' '), 'deaths', 'finding', w));
-      const a = link(r.finder + ', ' + r.found + ' (' + r.ref + ') ↗', r.url);
-      what.append(a);
-      li.append(when, what);
-      ul.append(li);
+      const n = days(r.date);
+      const ago = n === 0 ? 'today' : n === 1 ? '1 day ago' : n + ' days ago';
+      c.append(
+        mk('span', 'aw-as-k', p),
+        smark(mk('h3', 'aw-as-h', r.headline), 'asleep', 'headline', w),
+        smark(mk('p', 'aw-as-p', r.what), 'asleep', 'what', w));
+      const why = mk('p', 'aw-as-p'); why.append(mk('b', '', 'Why it matters. '), document.createTextNode(r.why));
+      smark(why, 'asleep', 'why', w);
+      const m = mk('div', 'aw-as-m');
+      const st = mk('span', 'aw-as-s', r.status);
+      m.append(st, document.createTextNode(' ' + r.basis), mk('br'),
+        mk('b', '', fmtDate(asDate(r.date))), document.createTextNode(' (' + ago + ') · ' + r.source + ' ↗'));
+      c.append(why, m);
+      el.append(c);
     });
-    const note = mk('div', 'aw-life-note');
-    ['What counts', 'Not counted', 'Method'].forEach((l) => {
-      const p = mk('p', 'aw-life-p');
-      p.append(mk('b', '', l + '. '), document.createTextNode(meta(l)));
-      note.append(p);
-    });
-    el.append(left, ul, note);
   });
 
   // ---- simple incident view: breakdown bars and one-line records ----
-  const CAT_SHORT = { 'AI-assisted cyberattack': 'Cyberattack', 'Autonomous-agent security incident': 'Agent security', 'Fraud and impersonation': 'Fraud',
+  const CAT_SHORT = { 'Loss of life': 'Loss of life', 'AI-assisted cyberattack': 'Cyberattack', 'Autonomous-agent security incident': 'Agent security', 'Fraud and impersonation': 'Fraud',
     'Misinformation and manipulation': 'Misinformation', 'Data leakage and privacy breach': 'Data leak', 'AI system failure': 'AI failure',
     'Physical-world or robotic incident': 'Physical', 'Safety and alignment failure': 'Safety failure' };
   const MODE_SHORT = { 'Human used AI as a tool': 'AI as a tool', 'AI acted autonomously': 'Autonomous AI', 'AI malfunction or failure': 'Malfunction',
@@ -1586,9 +1596,10 @@
   const SEV_SHORT = { '4 · Severe': 'Severe', '3 · Serious': 'Serious', '2 · Moderate': 'Moderate', '1 · Limited': 'Limited' };
   const SEV_FILL = { 4: 'var(--cds-chart-status-critical)', 3: 'color-mix(in srgb, var(--cds-chart-status-critical) 68%, var(--color-panel))',
     2: 'color-mix(in srgb, var(--cds-chart-status-critical) 38%, var(--color-panel))', 1: 'color-mix(in srgb, var(--color-fg-muted) 55%, var(--color-panel))' };
+  const LIFE = 'Loss of life', LIFE_COL = '#9b1c22';
   dash.draw('breakdown', (el) => {
     const dims = [
-      { label: 'Harm', src: 'byCategory', key: 'category', state: 'category', short: CAT_SHORT, color: (r, i) => dash.colors[i % dash.colors.length] },
+      { label: 'Harm', src: 'byCategory', key: 'category', state: 'category', short: CAT_SHORT, color: (r, i) => (r.category === LIFE ? LIFE_COL : dash.colors[(i - 1) % dash.colors.length]) },
       { label: 'AI’s role', src: 'byMode', key: 'ai_mode', state: 'mode', short: MODE_SHORT, color: (r, i) => dash.colors[(i + 3) % dash.colors.length] },
       { label: 'Severity', src: 'bySeverity', key: 'severity', state: 'severity', short: SEV_SHORT, color: (r) => SEV_FILL[r.level] },
     ];
@@ -1598,7 +1609,8 @@
     if (ds.some((d) => d.status !== 'ok')) return;
     el.replaceChildren();
     dims.forEach((dim, k) => {
-      const rows = ds[k].data.map((r, i) => ({ ...r, col: dim.color(r, i) })).filter((r) => r.count > 0);
+      const rows = ds[k].data.map((r, i) => ({ ...r, col: dim.color(r, i) })).filter((r) => r.count > 0)
+        .sort((a, b) => (dim.key === 'severity' ? b.level - a.level : b.count - a.count));
       const total = d3.sum(rows, (r) => r.count) || 1;
       const line = mk('div', 'aw-brk');
       line.append(mk('span', 'aw-brk-k', dim.label));
@@ -1614,16 +1626,61 @@
         if (dim0) seg.style.opacity = '0.25';
         seg.title = (dim.short[val] || val) + ': ' + r.count;
         bar.append(seg);
-        const chip = mk('span', 'aw-chip is-static');
-        chip.title = val + (r.description ? ' — ' + r.description : '');
+        const isLife = val === LIFE;
+        const open = AW.brkOpen && AW.brkOpen.k === k && AW.brkOpen.v === val;
+        const chip = mk('button', 'aw-chip aw-chip-open' + (isLife ? ' aw-chip-deaths' : '') + (open ? ' is-open' : ''));
+        chip.type = 'button'; chip.setAttribute('aria-expanded', String(open));
+        chip.title = val + (r.description ? ' — ' + r.description : '') + ' · click to list';
+        chip.addEventListener('click', () => { AW.brkOpen = open ? null : { k: k, v: val, all: false }; dash.draw('breakdown'); });
         const dot = mk('span', 'aw-chip-dot'); dot.style.background = r.col;
         chip.append(dot, smark(mk('span', '', dim.short[val] || val), dim.src, dim.key, w), smark(mk('b', '', String(r.count)), dim.src, 'count', w));
+        chip.append(mk('span', 'aw-chip-arrow', open ? '▴' : '▾'));
         chips.append(chip);
       });
       line.append(bar, chips);
+      if (AW.brkOpen && AW.brkOpen.k === k) openList(line, dim, rows.find((r) => r[dim.key] === AW.brkOpen.v));
       el.append(line);
     });
   });
+  // a chip opens the records behind it, under its own row
+  const OPEN_LIMIT = 3;
+  function openList(line, dim, r) {
+    const dd = dash.data('incidents');
+    if (!r || dd.status !== 'ok') return;
+    const val = r[dim.key];
+    const match = dim.key === 'category' ? (x) => x.category === val
+      : dim.key === 'ai_mode' ? (x) => x.ai_mode === val
+      : (x) => x.kind === 'Incident' && x.severity === r.level;
+    const rows = dd.data.filter(match).sort((a, b) => b.date.localeCompare(a.date));
+    if (!rows.length) return;
+    const box = mk('div', 'aw-dbox' + (val === LIFE ? ' is-life' : ''));
+    const head = mk('p', 'aw-brk-note');
+    head.append(mk('b', '', (dim.short[val] || val) + ' · ' + rows.length + (rows.length === 1 ? ' record' : ' records') + '. '));
+    if (val === LIFE) head.append(document.createTextNode('One death each. Counted only where a court or government investigation found AI caused or contributed to the death. Chatbot lawsuits are not counted: none has a finding yet.'));
+    else if (r.description) head.append(document.createTextNode(r.description.charAt(0).toUpperCase() + r.description.slice(1) + '.'));
+    box.append(head);
+    const ul = mk('ul', 'aw-dlist');
+    (AW.brkOpen.all ? rows : rows.slice(0, OPEN_LIMIT)).forEach((x) => {
+      const w = 'id=' + enc(x.id);
+      const li = mk('li');
+      li.append(mk('span', 'aw-dlist-d', fmtMonth(asDate(x.date))));
+      const t = mk('span', 'aw-dlist-t');
+      const tags = [x.kind !== 'Incident' ? x.kind : (x.severity ? SEV_SHORT[sevLabel(x.severity)] || '' : ''), x.basis].filter(Boolean).join(' · ');
+      t.append(smark(mk('b', '', x.title), 'incidents', 'title', w), document.createTextNode(' '),
+        smark(mk('span', 'aw-dlist-f', x.summary + ' '), 'incidents', 'summary', w), link(x.source + ' ↗', x.url),
+        mk('span', 'aw-dlist-tag', tags));
+      li.append(t);
+      ul.append(li);
+    });
+    box.append(ul);
+    if (rows.length > OPEN_LIMIT) {
+      const more = mk('button', 'aw-chip aw-dlist-more', AW.brkOpen.all ? 'Show fewer' : 'Show all ' + rows.length + '…');
+      more.type = 'button';
+      more.addEventListener('click', () => { AW.brkOpen.all = !AW.brkOpen.all; dash.draw('breakdown'); });
+      box.append(more);
+    }
+    line.append(box);
+  }
 
   const ROW_LIMIT = 15;
   const fmtDay = d3.utcFormat('%-d %b %Y');
