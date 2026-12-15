@@ -1,0 +1,82 @@
+{
+ "rows": [
+  {
+   "id": "d-2016-williston",
+   "date": "2016-05-07",
+   "place": "Williston, Florida",
+   "system": "Tesla Autopilot (Model S)",
+   "people": 1,
+   "finder": "US National Transportation Safety Board",
+   "found": 2017,
+   "finding": "Probable cause: the truck driver failed to yield, and the car driver over-relied on automation. Tesla's design let him stay disengaged for long periods, which contributed.",
+   "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1702.pdf",
+   "ref": "NTSB/HAR-17/02"
+  },
+  {
+   "id": "d-2018-tempe",
+   "date": "2018-03-18",
+   "place": "Tempe, Arizona",
+   "system": "Uber self-driving test car",
+   "people": 1,
+   "finder": "US National Transportation Safety Board",
+   "found": 2019,
+   "finding": "Probable cause: the safety operator, distracted by her phone, did not monitor the driving system. Uber's weak safety-risk assessment, oversight of operators and safety culture contributed.",
+   "url": "https://www.ntsb.gov/Investigations/Pages/HWY18MH010.aspx",
+   "ref": "NTSB/HAR-19/03"
+  },
+  {
+   "id": "d-2018-mountain-view",
+   "date": "2018-03-23",
+   "place": "Mountain View, California",
+   "system": "Tesla Autopilot (Model X)",
+   "people": 1,
+   "finder": "US National Transportation Safety Board",
+   "found": 2020,
+   "finding": "Probable cause: Autopilot steered the car into a highway gore area because of system limitations, and the driver, distracted and over-reliant, did not react.",
+   "url": "https://www.ntsb.gov/investigations/pages/hwy18fh011.aspx",
+   "ref": "NTSB/HAR-20/01"
+  },
+  {
+   "id": "d-2019-delray-beach",
+   "date": "2019-03-01",
+   "place": "Delray Beach, Florida",
+   "system": "Tesla Autopilot (Model 3)",
+   "people": 1,
+   "finder": "US National Transportation Safety Board",
+   "found": 2020,
+   "finding": "Probable cause: the truck driver failed to yield, and the car driver over-relied on automation. Tesla's design, which let drivers disengage, contributed.",
+   "url": "https://www.ntsb.gov/investigations/pages/HWY19FH008.aspx",
+   "ref": "NTSB/HAB-20/01"
+  },
+  {
+   "id": "d-2019-benavides",
+   "date": "2019-04-25",
+   "place": "Florida Keys, Florida",
+   "system": "Tesla Autopilot (Model S)",
+   "people": 1,
+   "finder": "Federal jury, Miami",
+   "found": 2025,
+   "finding": "The jury found a defect in the car's Autopilot-equipped design was a legal cause of 33% of the harm; the driver was 67%. Tesla said it would appeal.",
+   "url": "https://www.reuters.com/legal/litigation/tesla-ordered-by-florida-jury-pay-243-million-fatal-autopilot-crash-2025-08-01",
+   "ref": "Benavides v. Tesla, S.D. Fla."
+  }
+ ],
+ "meta": [
+  {
+   "label": "Last checked",
+   "value": "2026-12-15T14:50:00Z"
+  },
+  {
+   "label": "What counts",
+   "value": "A death that a court, coroner or government investigation has found an AI system caused or contributed to. Here that means automated driving and driver-assistance systems. Deaths are counted once, and the findings are quoted as written, which often name other causes too."
+  },
+  {
+   "label": "Not counted",
+   "value": "Deaths that lawsuits allege chatbots contributed to. Many wrongful-death suits are pending, mostly against OpenAI, and the companies deny them. As of 15 December 2026 we found no court or coroner finding, and no verdict, in any chatbot case."
+  },
+  {
+   "label": "Method",
+   "value": "Each finding was read in the investigator's own report or page, or in Reuters for the verdict. People are not named. The total is a floor, not an estimate: it counts only deaths an official body has examined and ruled on."
+  }
+ ]
+}

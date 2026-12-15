@@ -1,0 +1,54 @@
+{
+ "rows": [
+  {
+   "key": "gib-fin-h1",
+   "id": "gib-fin",
+   "measure": "Financial firms reached by AI-driven intrusions",
+   "period": "First half of 2026",
+   "order": 1,
+   "value": 1,
+   "implied": false,
+   "source": "Group-IB",
+   "url": "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/"
+  },
+  {
+   "key": "gib-fin-aug-dec",
+   "id": "gib-fin",
+   "measure": "Financial firms reached by AI-driven intrusions",
+   "period": "Aug to early Dec 2026",
+   "order": 2,
+   "value": 54,
+   "implied": false,
+   "source": "Group-IB",
+   "url": "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/"
+  },
+  {
+   "key": "gib-srv-nov",
+   "id": "gib-srv",
+   "measure": "Internet-facing servers running AI attack frameworks",
+   "period": "5 Nov 2026",
+   "order": 1,
+   "value": 6716,
+   "implied": true,
+   "source": "Group-IB via Cyber Press",
+   "url": "https://cyberpress.org/ai-powered-cyberattack/"
+  },
+  {
+   "key": "gib-srv-dec",
+   "id": "gib-srv",
+   "measure": "Internet-facing servers running AI attack frameworks",
+   "period": "6 Dec 2026",
+   "order": 2,
+   "value": 12491,
+   "implied": false,
+   "source": "Group-IB via Cyber Press",
+   "url": "https://cyberpress.org/ai-powered-cyberattack/"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Method",
+   "value": "Figures as published by Group-IB (Heist on Autopilot, Dec 2026). The 5 Nov server count is not published: it is worked back from Group-IB's figure of 12,491 servers on 6 Dec being 86% growth since 5 Nov, so it is approximate. Group-IB notes not every server is malicious."
+  }
+ ]
+}

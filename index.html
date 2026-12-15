@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>While Reason Sleeps · The rise of superintelligence</title>
+<meta name="description" content="Tracking the rise of AI and its real-world consequences: frontier capability records, verified AI incidents, expert commentary and the model race. Every figure links to its source.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://images.metmuseum.org; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0d0d0f">
+<link rel="canonical" href="https://whilereasonsleeps.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="While Reason Sleeps">
+<meta property="og:title" content="While Reason Sleeps · The rise of superintelligence">
+<meta property="og:description" content="Tracking the rise of AI and its real-world consequences: frontier capability records, verified AI incidents, expert commentary and the model race. Every figure links to its source.">
+<meta property="og:url" content="https://whilereasonsleeps.com/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<noscript><p class="wrs-noscript">This site draws its charts and records with JavaScript. Please turn it on to see the data, or read the raw files in <a href="data/">/data</a>.</p></noscript>
+<div class="aw" id="top">
+  <div class="aw-ticker dash-skeleton" data-draw="ticker" data-source="incidents wire" role="region" aria-label="Latest news ticker. Hover or focus to pause; choose a headline to open it."></div>
+
+  <header class="aw-head" id="header">
+    <p class="wrs-brand"><a href="#why">While Reason Sleeps</a></p>
+    <h1 class="aw-title">The rise of <span class="aw-hot">superintelligence</span></h1>
+    <p class="aw-subtitle">Tracking intelligence, autonomy and real-world consequences.</p>
+  </header>
+
+  <nav class="aw-nav" aria-label="Sections">
+    <a href="#overview" data-aw-nav>Overview</a>
+    <a href="#capabilities" data-aw-nav>AI Capabilities</a>
+    <a href="#incidents" data-aw-nav>Incidents</a>
+    <a href="#versus" data-aw-nav>Capability vs Consequence</a>
+    <a href="#model-race" data-aw-nav>Timeline</a>
+    <a href="#methods" data-aw-nav>Research &amp; Methodology</a>
+    <a href="#why" data-aw-nav>About</a>
+  </nav>
+
+  <section class="aw-sec" id="overview" aria-labelledby="ov-h">
+    <h2 class="aw-sh" id="ov-h"><span class="aw-sn">01</span>Overview</h2>
+    <div class="aw-statgroups" id="headline-numbers">
+      <div class="aw-statgroup">
+        <p class="aw-statgroup-k is-cap"><b>Capability</b> what AI can now do</p>
+        <div class="aw-stats">
+        <div class="aw-stat is-cap dash-skeleton" id="stat-horizon" data-embeddable data-draw="stat" data-stat="horizon" data-source="capSummary"></div>
+        <div class="aw-stat is-cap dash-skeleton" id="stat-cyber" data-embeddable data-draw="stat" data-stat="cyber" data-source="capSummary"></div>
+        <div class="aw-stat is-cap dash-skeleton" id="stat-cost" data-embeddable data-draw="stat" data-stat="cost" data-source="capSummary"></div>
+        </div>
+      </div>
+      <div class="aw-statgroup">
+        <p class="aw-statgroup-k"><b>Consequences</b> what is being observed</p>
+        <div class="aw-stats">
+        <div class="aw-stat dash-skeleton" id="stat-last30" data-embeddable data-draw="stat" data-stat="last30" data-source="kpi"></div>
+        <div class="aw-stat dash-skeleton" id="stat-verified" data-embeddable data-draw="stat" data-stat="verified" data-source="kpi"></div>
+        <div class="aw-stat dash-skeleton" id="stat-world" data-embeddable data-draw="stat" data-stat="world" data-source="aiidGrowth"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="aw-sec" id="capabilities" aria-labelledby="cap-h">
+    <div class="aw-sh-row">
+      <h2 class="aw-sh" id="cap-h"><span class="aw-sn">02</span>AI capabilities</h2>
+      <span class="aw-ph-hint">best score so far, by model release date · choose a measure</span>
+    </div>
+    <div class="aw-captabs dash-skeleton" data-draw="cap-tabs" data-source="capSummary" role="group" aria-label="Capability measures"></div>
+    <div class="aw-panel aw-capview" id="capability-chart" data-embeddable>
+      <div class="aw-chart is-cap dash-skeleton" data-draw="cap-chart" data-source="capability metrics"></div>
+      <div class="aw-capinfo" data-draw="cap-info" data-source="metrics capSummary capability" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="aw-sec" id="incidents" aria-labelledby="inc-h">
+    <div class="aw-sh-row">
+      <h2 class="aw-sh" id="inc-h"><span class="aw-sn">03</span>Incidents</h2>
+      <span class="aw-ph-hint">all verified incidents, advisories and reports</span>
+    </div>
+    <div class="aw-panel aw-life dash-skeleton" id="human-life" data-embeddable data-draw="human-life" data-source="deaths" role="region" aria-label="Human life: deaths officially attributed to AI."></div>
+    <div class="aw-panel aw-break dash-skeleton" id="breakdown" data-embeddable data-draw="breakdown" data-source="byCategory byMode bySeverity" role="group" aria-label="Breakdown of verified incidents by harm, AI’s role and severity."></div>
+
+    <div class="aw-duo" id="live-and-voices" style="margin-top: var(--cds-gap-md)">
+      <div class="aw-panel" id="live-wire" data-embeddable>
+        <div class="aw-wire-head">
+          <h3 class="aw-h2"><span class="aw-dot"></span>Live intelligence feed</h3>
+          <span class="aw-flag">Breaking · not yet verified</span>
+          <button class="aw-btn" type="button" data-aw-refresh>Reload</button>
+        </div>
+        <p class="aw-sub">New models, agent developments, safety research and AI-driven attacks, from an hourly news search. Checked items move into the verified records.</p>
+        <div class="aw-wire dash-skeleton" data-draw="wire" data-source="wire"></div>
+      </div>
+      <div class="aw-panel" id="voices" data-embeddable>
+        <div class="aw-chat-head">
+          <h3 class="aw-h2">Expert commentary</h3>
+          <span class="aw-check">✓ Named and checked</span>
+        </div>
+        <p class="aw-sub">Officials, researchers and industry leaders. Each remark links to its source; short quotes are verbatim and paraphrases are labelled.</p>
+        <div class="aw-chat dash-skeleton" data-draw="voices" data-source="voices" role="log" aria-label="Expert remarks"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="aw-sec" id="versus" aria-labelledby="vs-h">
+    <div class="aw-sh-row">
+      <h2 class="aw-sh" id="vs-h"><span class="aw-sn">04</span>Capability vs consequence</h2>
+      <span class="aw-ph-hint">correlation is not causation</span>
+    </div>
+    <div class="aw-panel aw-vs" id="versus-chart" data-embeddable>
+      <div class="aw-vs-controls">
+        <label class="aw-ctl"><span>Capability</span><select class="dash-select" data-draw="vs-cap" data-source="metrics"></select></label>
+        <label class="aw-ctl"><span>Consequence</span><select class="dash-select" data-draw="vs-out" data-source="incident_rates boardPeriods"></select></label>
+        <label class="aw-ctl"><span>Adoption</span><select class="dash-select" data-draw="vs-adopt" data-source="adoption"></select></label>
+        <label class="aw-ctl"><span>Period</span><select class="dash-select" data-aw-vs="range">
+          <option value="2024">2024 to now</option><option value="2025">2025 to now</option><option value="2026">2026 only</option>
+        </select></label>
+        <label class="aw-ctl"><span>Lag</span><select class="dash-select" data-aw-vs="lag">
+          <option value="0">None</option><option value="3">3 months</option><option value="6">6 months</option><option value="12">12 months</option>
+        </select></label>
+        <label class="aw-ctl"><span>Axes</span><select class="dash-select" data-aw-vs="view">
+          <option value="panels">Separate</option><option value="index">Indexed</option>
+        </select></label>
+      </div>
+      <div class="aw-vs-body">
+        <div class="aw-chart is-vs dash-skeleton" data-draw="versus" data-source="capability metrics incident_rates boardPeriods adoption models incidents"></div>
+        <div class="aw-vs-stats" data-draw="vs-stats" data-source="capability metrics incident_rates boardPeriods adoption" aria-live="polite"></div>
+      </div>
+      <div class="aw-vs-defs" data-draw="vs-defs" data-source="metrics incident_rates boardPeriods adoption"></div>
+    </div>
+  </section>
+
+  <section class="aw-sec aw-panel" id="model-race" data-embeddable aria-labelledby="race-h">
+    <div class="aw-ph-head">
+      <h2 class="aw-h2" id="race-h"><span class="aw-sn">05</span>Timeline: the model race</h2>
+      <span class="aw-ph-hint"><span class="aw-key"><i class="k-closed"></i>closed</span><span class="aw-key"><i></i>open weights</span><span class="aw-key"><i class="k-restricted"></i>restricted</span></span>
+    </div>
+    <div class="aw-race dash-skeleton" data-draw="model-race" data-source="models labs"></div>
+    <div class="aw-model" data-draw="model-card" data-source="models" aria-live="polite"></div>
+  </section>
+
+  <section class="aw-sec" id="methods" aria-labelledby="m-h">
+    <h2 class="aw-sh" id="m-h"><span class="aw-sn">06</span>Research &amp; methodology</h2>
+    <div class="aw-panel aw-mtable-wrap" id="methods-measures">
+      <h3 class="aw-h2">Capability measures</h3>
+      <div class="aw-mtable" data-draw="methods-metrics" data-source="metrics"></div>
+    </div>
+    <div class="aw-panel aw-mtable-wrap" id="methods-sources">
+      <h3 class="aw-h2">Incident and adoption sources</h3>
+      <div class="aw-mtable" data-draw="methods-sources" data-source="incident_rates adoption"></div>
+    </div>
+    <div class="aw-methods-grid">
+      <div class="aw-panel aw-mbox">
+        <h3 class="aw-h2">Reading the comparison</h3>
+        <dl class="aw-mdl">
+          <dt>Capability</dt><dd>Best score reached by each date. Never merged into one score.</dd>
+          <dt>Incidents</dt><dd>Reported counts. They rise with media attention and AI use, not only harm.</dd>
+          <dt>Lag</dt><dd>Moves capability later, to compare incidents with earlier ability.</dd>
+          <dt>Correlation</dt><dd>Growth rates only, needs 8+ comparable changes, never proves cause.</dd>
+          <dt>Coverage</dt><dd>This site’s log is complete from 2026. Database totals grow late. Changed surveys kept separate.</dd>
+        </dl>
+      </div>
+      <div class="aw-panel aw-mbox">
+        <h3 class="aw-h2">How incidents are tagged</h3>
+        <dl class="aw-mdl">
+          <dt>AI as a tool</dt><dd>A person directed it</dd>
+          <dt>Autonomous AI</dt><dd>A source shows AI ran most steps</dd>
+          <dt>Malfunction</dt><dd>The AI went wrong</dd>
+          <dt>AI targeted</dt><dd>The AI or its supply chain was attacked</dd>
+          <dt>Unclear</dt><dd>AI use stated, not how</dd>
+        </dl>
+        <dl class="aw-mdl aw-mdl-sev">
+          <dt><i class="sv4"></i>4 Severe</dt><dd>10M+ people, ~$100M+ or national systems</dd>
+          <dt><i class="sv3"></i>3 Serious</dt><dd>10,000+ people, $1M+ or a major service</dd>
+          <dt><i class="sv2"></i>2 Moderate</dt><dd>One organisation, under $1M</dd>
+          <dt><i class="sv1"></i>1 Limited</dt><dd>Blocked, or no confirmed harm</dd>
+        </dl>
+      </div>
+      <div class="aw-panel aw-mbox">
+        <h3 class="aw-h2">Staying current</h3>
+        <dl class="aw-mdl">
+          <dt>Live feed</dt><dd>Hourly news search. Unchecked.</dd>
+          <dt>Hourly</dt><dd>7am–11pm UK: new incidents, remarks and releases, each checked at source.</dd>
+          <dt>Gaps</dt><dd>Nothing is estimated. Missing data is labelled.</dd>
+        </dl>
+        <div class="aw-updated" data-draw="methods-updated" data-source="incidents capability metrics adoption incident_rates models voices"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrs-why" id="why" aria-labelledby="why-h">
+    <figure class="wrs-plate">
+      <a class="wrs-plate-img" href="https://www.metmuseum.org/art/collection/search/338473" target="_blank" rel="noopener noreferrer">
+        <img src="https://images.metmuseum.org/CRDImages/dp/web-large/DP816992.jpg" width="680" height="954" loading="lazy" referrerpolicy="no-referrer" alt="Goya's etching: a man asleep at a desk, with owls and bats rising behind him and a lynx at his feet. The inscription on the desk reads El sueño de la razon produce monstruos.">
+      </a>
+      <figcaption><b>The sleep of reason produces monsters.</b> Francisco de Goya, <i>Los Caprichos</i>, plate 43, 1799. Etching and aquatint. Public domain.<br>Image: The Metropolitan Museum of Art, Gift of M. Knoedler &amp; Co., 1918 (18.64(43)). <a href="https://www.metmuseum.org/art/collection/search/338473" target="_blank" rel="noopener noreferrer">View at the Met ↗</a></figcaption>
+    </figure>
+    <div class="wrs-why-text">
+      <p class="wrs-why-k">About the name</p>
+      <h2 id="why-h">While Reason Sleeps</h2>
+      <p>In Goya’s print a man has fallen asleep at his desk. Behind him, owls and bats rise out of the dark and a lynx watches.</p>
+      <p>A note written on the print, thought to be Goya’s own, says imagination abandoned by reason produces impossible monsters. United with reason, it is <em>the mother of the arts and the source of their wonders</em>.</p>
+      <p>AI may be the most powerful thing human imagination has made. Two centuries after Goya, <i>The Matrix</i> told the same story: people asleep while the machines they built run the world.</p>
+      <p class="wrs-last">This site keeps watch while we sleep. Every figure links to its source, and nothing is estimated.</p>
+    </div>
+  </section>
+
+  <footer class="wrs-foot">
+    <span>whilereasonsleeps.com</span>
+    <span>Verified records checked hourly, 7am–11pm UK time · <a href="#top">Back to top</a></span>
+  </footer>
+</div>
+<script src="assets/d3.v7.min.js"></script>
+<script src="assets/runtime.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
