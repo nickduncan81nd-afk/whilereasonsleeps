@@ -436,6 +436,23 @@ a.aw-tk-item { text-decoration: none; }
 .aw-as-m { margin-top: 0; }
 @media (max-width: 900px) { .aw-asleep-grid { grid-template-rows: none; } .aw-as { grid-row: auto; grid-template-rows: none; } }
 
+.aw-as-p { display: block; }
+.aw-as-m { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding-top: 8px; border-top: 1px solid var(--color-border-line); font-size: 12px; color: var(--color-fg-muted); }
+.aw-as-more { justify-self: start; align-self: start; background: none; border: 0; padding: 0; font: inherit; font-size: 12px; color: var(--color-fg-muted); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.aw-as-more:hover, .aw-as-more:focus-visible { color: var(--color-fg); outline: none; }
+.aw-as-detail { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; border-top: 1px solid var(--color-border-line); }
+.aw-as-detail a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.aw-asleep-grid { grid-template-rows: auto auto auto auto auto auto; }
+.aw-as { grid-row: span 6; }
+.aw-as-detail.is-empty { display: none; }
+.aw-fresh { display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 0; padding: 4px 10px; border: 1px solid var(--color-border-line); border-radius: 999px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; letter-spacing: .04em; color: var(--color-fg-muted); }
+.aw-fresh b { color: var(--color-fg); font-weight: 600; }
+.aw-fresh-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-fg-muted); }
+.aw-fresh.is-fresh .aw-fresh-dot { background: #30a46c; }
+.aw-fresh.is-aging .aw-fresh-dot { background: #f5a524; }
+.aw-fresh.is-stale .aw-fresh-dot { background: var(--cds-chart-status-critical); }
+.aw-fresh { align-self: flex-start; width: fit-content; }
+
 .aw-foot details { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .aw-foot summary { cursor: pointer; color: var(--color-fg); }
 .aw-foot dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: var(--cds-gap-sm) 0; }

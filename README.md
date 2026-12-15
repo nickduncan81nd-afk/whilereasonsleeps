@@ -39,18 +39,27 @@ It is a plain static site. There is no build step, no cookies, no tracking, and 
 
 ## Keeping the data current
 
-The hourly update (7am to 11pm UK time) writes new rows into the files in `data/`, then runs:
+A GitHub Actions workflow (`.github/workflows/update-feeds.yml`) refreshes the three **While you were asleep** panels (Capability, Consequence, Incident) every hour from 7am to 11pm UK time.
 
-```
-python3 scripts/check_data.py
-```
+Each run:
 
-It commits and pushes only if the check passes. GitHub Pages republishes within a minute or two, and open pages pick up new data within ten minutes without a reload.
+1. `scripts/update_feeds.py` asks Claude, with live web search, whether anything newer meets each panel's test.
+2. A new item replaces the old one only if it passes the script's checks: all fields present, a real status, a date that is not older than the current item, no duplicate of another panel, a link that was in the search results and loads, and lengths within limits. Otherwise the old item stays with its own date.
+3. `scripts/check_data.py` checks every data file.
+4. The data is committed and GitHub Pages republishes, usually within two minutes. Open pages pick up new data within ten minutes.
 
-Rules the data follows:
-- Every row links to its source, and nothing is estimated.
-- Incidents carry a harm category, the role AI played and a severity from 1 to 4. Advisories and reports are not rated.
-- `wire.json` holds unverified headlines from the hourly news search. Items move into `incidents.json` only after being checked against their source.
+"Last checked" moves only when all three checks completed, so a broken run shows as a stale feed on the site.
+
+**One-time setup**
+
+1. Create an API key at https://console.anthropic.com (this is billed separately from a Claude subscription, so set a monthly spend limit there).
+2. In the repository: **Settings → Secrets and variables → Actions → New repository secret**. Name `ANTHROPIC_API_KEY`, value the key.
+3. **Settings → Actions → General → Workflow permissions**: choose **Read and write permissions**, then Save.
+4. **Actions** tab → **Update feeds** → **Run workflow** to test it by hand.
+
+To change how often it runs, edit the `cron` line in the workflow file. Each run makes three searches, so cost scales with how often it runs.
+
+Not covered by this workflow: `wire.json`, `incidents.json`, `voices.json`, `models.json` and the capability tiles. Those stay as they are until a separate update is added.
 
 ## Previewing on your own computer
 

@@ -1561,31 +1561,55 @@
     const d = dash.data('asleep');
     if (statusFill(el, d, 'the latest developments')) return;
     el.replaceChildren();
-    const order = ['Capability', 'Consequence', 'Incident'];
+    AW.asOpen = AW.asOpen || {};
     const days = (s) => Math.max(0, Math.round((today0() - asDate(s)) / 864e5));
-    order.forEach((p) => {
+    ['Capability', 'Consequence', 'Incident'].forEach((p) => {
       const r = d.data.find((x) => x.panel === p);
       if (!r) return;
-      const u = safeUrl(r.url);
-      const c = mk(u ? 'a' : 'div', 'aw-as' + (p === 'Capability' ? ' is-cap' : ''));
-      if (u) { c.href = u; c.target = '_blank'; c.rel = 'noopener noreferrer'; }
       const w = 'id=' + enc(r.id);
+      const open = !!AW.asOpen[p];
+      const c = mk('article', 'aw-as' + (open ? ' is-open' : ''));
       const n = days(r.date);
       const ago = n === 0 ? 'today' : n === 1 ? '1 day ago' : n + ' days ago';
-      c.append(
-        mk('span', 'aw-as-k', p),
+      const meta = mk('div', 'aw-as-m');
+      meta.append(mk('span', 'aw-as-s', r.status), mk('b', '', fmtDate(asDate(r.date))), mk('span', '', ago));
+      c.append(mk('span', 'aw-as-k', p),
         smark(mk('h3', 'aw-as-h', r.headline), 'asleep', 'headline', w),
-        smark(mk('p', 'aw-as-p', r.what), 'asleep', 'what', w));
-      const why = mk('p', 'aw-as-p'); why.append(mk('b', '', 'Why it matters. '), document.createTextNode(r.why));
-      smark(why, 'asleep', 'why', w);
-      const m = mk('div', 'aw-as-m');
-      const st = mk('span', 'aw-as-s', r.status);
-      m.append(st, document.createTextNode(' ' + r.basis), mk('br'),
-        mk('b', '', fmtDate(asDate(r.date))), document.createTextNode(' (' + ago + ') · ' + r.source + ' ↗'));
-      c.append(why, m);
+        smark(mk('p', 'aw-as-p', r.summary || r.what), 'asleep', 'summary', w),
+        meta);
+      const btn = mk('button', 'aw-as-more', open ? 'Less ▴' : 'Why it matters and sources ▾');
+      btn.type = 'button'; btn.setAttribute('aria-expanded', String(open));
+      btn.addEventListener('click', () => { AW.asOpen[p] = !open; dash.draw('asleep'); });
+      c.append(btn);
+      const more = mk('div', open ? 'aw-as-detail' : 'aw-as-detail is-empty');
+      if (open) {
+        more.append(smark(mk('p', 'aw-as-p', r.what), 'asleep', 'what', w));
+        const why = mk('p', 'aw-as-p'); why.append(mk('b', '', 'Why it matters. '), document.createTextNode(r.why));
+        more.append(smark(why, 'asleep', 'why', w));
+        const ev = mk('p', 'aw-as-p'); ev.append(mk('b', '', 'Evidence. '), document.createTextNode(r.basis + '. '), link(r.source + ' ↗', r.url));
+        more.append(ev);
+      }
+      c.append(more);
       el.append(c);
     });
   });
+  // ---- freshness: when the feed last changed ----
+  dash.draw('freshness', (el) => {
+    const ts = ['incidents', 'wire', 'asleep'].map((n) => {
+      const m = (dash.data(n).meta || []).find((x) => x && x.label === 'Last checked');
+      return m ? Date.parse(m.value) : NaN;
+    }).filter((t) => !isNaN(t));
+    el.replaceChildren();
+    if (!ts.length) return;
+    const t = Math.max(...ts);
+    const mins = Math.max(0, Math.round((Date.now() - t) / 6e4));
+    const ago = mins < 60 ? mins + ' min ago' : mins < 2880 ? Math.round(mins / 60) + ' h ago' : Math.round(mins / 1440) + ' days ago';
+    const state = mins <= 120 ? 'is-fresh' : mins <= 1440 ? 'is-aging' : 'is-stale';
+    el.className = 'aw-fresh ' + state;
+    const when = new Date(t).toLocaleString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    el.append(mk('span', 'aw-fresh-dot'), mk('span', '', 'Intelligence feed last updated '), mk('b', '', when + ' UK'), mk('span', 'aw-fresh-ago', ' · ' + ago));
+  });
+  setInterval(() => dash.draw('freshness'), 60000);
 
   // ---- simple incident view: breakdown bars and one-line records ----
   const CAT_SHORT = { 'Loss of life': 'Loss of life', 'AI-assisted cyberattack': 'Cyberattack', 'Autonomous-agent security incident': 'Agent security', 'Fraud and impersonation': 'Fraud',

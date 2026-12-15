@@ -4,7 +4,7 @@
    "id": "asleep-capability",
    "panel": "Capability",
    "date": "2026-12-12",
-   "headline": "OpenAI's AI writes proofs of the extended Riemann hypothesis and the abc conjecture",
+   "headline": "OpenAI's AI writes proofs of the Riemann and abc conjectures",
    "what": "OpenAI posted twelve papers by an unnamed internal model claiming proofs of long-open problems in number theory, with machine-checkable proofs in Lean. Mathematicians at MIT and Waterloo re-ran the checks the same day, and every one passed.",
    "why": "If they hold, an AI has settled questions mathematicians have worked on for over a century. The checks show the proofs are valid, but not yet that they prove what the papers claim. No mathematician has reviewed them.",
    "status": "Machine-checked",
@@ -12,7 +12,8 @@
    "source": "Andrew Sutherland, MIT",
    "url": "https://math.mit.edu/~drew/erh/",
    "ref": "",
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "summary": "An unnamed OpenAI model claims proofs of the extended Riemann hypothesis, the abc conjecture and other open problems. Independent machine checks at MIT and Waterloo passed, but no mathematician has reviewed them yet."
   },
   {
    "id": "asleep-consequence",
@@ -26,7 +27,8 @@
    "source": "Calcalist (Ctech), quoting the CEO's letter",
    "url": "https://www.calcalistech.com/ctechnews/article/jvh0ft127",
    "ref": "",
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "summary": "Playtika's chief executive told staff that AI tools now let the company run smaller teams. About 375 jobs are affected, and weak revenue is the other reason given."
   },
   {
    "id": "asleep-incident",
@@ -40,7 +42,8 @@
    "source": "Microsoft Security Blog",
    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
    "ref": "deutz-serdia",
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "summary": "Attackers poisoned the SerDia update tool and pushed credential-stealing scripts to over 1,000 devices. Microsoft assesses that an AI attack framework automated the attack."
   }
  ],
  "meta": [

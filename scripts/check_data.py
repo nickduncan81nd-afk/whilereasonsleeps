@@ -36,7 +36,7 @@ REQUIRED = {
     'adoption': ['id', 'series', 'date', 'value', 'source', 'url'],
     'incident_rates': ['id', 'series', 'value', 'source', 'url'],
     'measures': ['id', 'measure', 'value', 'source', 'url'],
-    'asleep': ['id', 'panel', 'date', 'headline', 'what', 'why', 'status', 'basis', 'source', 'url'],
+    'asleep': ['id', 'panel', 'date', 'headline', 'summary', 'what', 'why', 'status', 'basis', 'source', 'url'],
 }
 NEEDS_ID = ({k for k, v in REQUIRED.items() if 'id' in v} | {'metrics'}) - {'measures'}  # measures hold a before and an after row per id
 DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}')
