@@ -1,0 +1,94 @@
+name: Draft X post
+
+# Writes ONE draft X post a day from the site's own data. It never posts anything.
+# Uses no API key and no Anthropic calls. Drafts go to a separate branch called "drafts",
+# so the website and the feed updater are never touched.
+#
+# SAFE START: only the manual "Run workflow" button is active. To switch on the daily
+# automatic draft, remove the two '#' marks in front of the workflow_run lines below.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: show the draft in the run summary, save nothing'
+        type: boolean
+        default: true
+  # workflow_run:
+  #   workflows: ["Update feeds"]
+  #   types: [completed]
+
+permissions:
+  contents: write   # only used to push the "drafts" branch
+
+concurrency:
+  group: x-draft
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    # Automatic runs only follow a SUCCESSFUL feed update; manual runs always go ahead.
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Get the site data (main branch)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+          persist-credentials: false
+
+      - name: Is there a drafts branch yet?
+        id: has
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          if git ls-remote --exit-code --heads "https://github.com/${REPO}.git" drafts >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Get the drafts branch
+        if: steps.has.outputs.exists == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: drafts
+          path: drafts
+          persist-credentials: false
+
+      - name: Start the drafts branch (first run only)
+        if: steps.has.outputs.exists == 'false'
+        run: |
+          mkdir drafts
+          git -C drafts init -q -b drafts
+
+      - name: Write the draft
+        run: |
+          set -o pipefail
+          DRY=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            DRY="--dry-run"
+          fi
+          {
+            echo '## X post draft'
+            echo
+            python3 site/scripts/draft_x_post.py --data site/data --out drafts $DRY || exit 1
+          } 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Save the draft to the drafts branch
+        if: github.event_name != 'workflow_dispatch' || inputs.dry_run == false
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd drafts
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing new to save."
+            exit 0
+          fi
+          git config user.name  "x-drafter"
+          git config user.email "x-drafter@users.noreply.github.com"
+          git commit -q -m "Draft X post $(date -u +'%Y-%m-%d')"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" HEAD:drafts
