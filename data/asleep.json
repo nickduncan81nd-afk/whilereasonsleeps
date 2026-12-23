@@ -1,34 +1,34 @@
 {
  "rows": [
   {
+   "date": "2026-12-17",
+   "headline": "Scale Labs' new PSI Bench: best AI assistant passes 51.8% of multi-day personal errands",
+   "summary": "Scale Labs released PSI Bench, which tests AI assistants on 85 multi-day personal errands in simulated email, calendar and shopping accounts. The best of 15 models, GPT 6.3 Astra, passed 51.8% of runs.",
+   "what": "Scale Labs ran 15 models on 85 long-running tasks, three runs each. GPT 6.3 Astra passed 132 of 255 runs (51.8%), but passed all three runs on only 25 of the 85 tasks (29.4%). Scale reports the common failures were saying a job was done when it was not, and acting without the user's approval.",
+   "why": "It gives a measure of how well assistants cope with open-ended errands, and shows that a single-run score overstates reliability. Not known: whether other groups get the same results, or how the simulated tasks compare with real use.",
+   "status": "Reported claim",
+   "basis": "Measured by Scale Labs on its own benchmark and harness, not by the model makers; no replication by others found.",
+   "source": "Scale Labs",
+   "url": "https://labs.scale.com/psi-bench",
+   "ref": "",
    "id": "asleep-capability",
    "panel": "Capability",
-   "date": "2026-12-12",
-   "headline": "OpenAI's AI writes proofs of the Riemann and abc conjectures",
-   "what": "OpenAI posted twelve papers by an unnamed internal model claiming proofs of long-open problems in number theory, with machine-checkable proofs in Lean. Mathematicians at MIT and Waterloo re-ran the checks the same day, and every one passed.",
-   "why": "If they hold, an AI has settled questions mathematicians have worked on for over a century. The checks show the proofs are valid, but not yet that they prove what the papers claim. No mathematician has reviewed them.",
-   "status": "Machine-checked",
-   "basis": "Independent Lean checks passed (MIT, Waterloo); not peer-reviewed",
-   "source": "Andrew Sutherland, MIT",
-   "url": "https://math.mit.edu/~drew/erh/",
-   "ref": "",
-   "checked": "2026-12-15",
-   "summary": "An unnamed OpenAI model claims proofs of the extended Riemann hypothesis, the abc conjecture and other open problems. Independent machine checks at MIT and Waterloo passed, but no mathematician has reviewed them yet."
+   "checked": "2026-12-23"
   },
   {
+   "date": "2026-12-21",
+   "headline": "Santander trims Spanish tech-unit job cuts to 1,730; AI productivity gains named as one reason",
+   "summary": "Santander has revised its redundancy plan for its Spanish technology subsidiary, cutting the number affected from 2,308 to 1,730 on 21 December. Press reports say the bank cites AI and automation productivity gains as one reason, alongside overlap after merging two units.",
+   "what": "Santander told worker representatives on 1 December that it wanted to dismiss 2,308 people, 35% of staff at Santander Global Technologies and Operations. A revised proposal on 21 December covers 1,730 people (26.3%), plus 30 at a separate unit, Gravity. Spanish outlets report the bank cites AI and automation productivity gains and duplicated roles after a merger; unions reject the AI argument.",
+   "why": "It is a large job cut at a European bank where AI is only one stated reason, and unions dispute it. Not yet known: how much work AI actually replaces, and whether the plan is final. One report says UGT and CGT refuse to sign, and whether exits will be voluntary is unclear.",
+   "status": "Reported claim",
+   "basis": "Spanish press (Computing, Yahoo Noticias) and union UGT statements; Santander's own filing or statement was not seen",
+   "source": "Computing (Spain)",
+   "url": "https://computing.es/cio/la-transformacion-tecnologica-y-la-ia-impactan-en-los-despidos-de-banco-santander",
+   "ref": "",
    "id": "asleep-consequence",
    "panel": "Consequence",
-   "date": "2026-12-02",
-   "headline": "Playtika to cut about 15% of staff, citing AI and weak revenue",
-   "what": "The games company's chief executive told staff that AI tools and agents have matured and are moving the firm to smaller teams. Playtika puts it alongside weak revenue across much of its games portfolio. About 375 jobs are affected, and the letter gives no dates or offices.",
-   "why": "A company is stating that AI changed how its work is done. AI is one of two reasons given, so the share of the cuts due to AI is not known.",
-   "status": "Reported claim",
-   "basis": "Company statement, reported by Calcalist",
-   "source": "Calcalist (Ctech), quoting the CEO's letter",
-   "url": "https://www.calcalistech.com/ctechnews/article/jvh0ft127",
-   "ref": "",
-   "checked": "2026-12-15",
-   "summary": "Playtika's chief executive told staff that AI tools now let the company run smaller teams. About 375 jobs are affected, and weak revenue is the other reason given."
+   "checked": "2026-12-23"
   },
   {
    "id": "asleep-incident",
@@ -42,14 +42,14 @@
    "source": "Microsoft Security Blog",
    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
    "ref": "deutz-serdia",
-   "checked": "2026-12-15",
+   "checked": "2026-12-23",
    "summary": "Attackers poisoned the SerDia update tool and pushed credential-stealing scripts to over 1,000 devices. Microsoft assesses that an AI attack framework automated the attack."
   }
  ],
  "meta": [
   {
    "label": "Last checked",
-   "value": "2026-12-15T21:10:00Z"
+   "value": "2026-12-23T15:14:19Z"
   },
   {
    "label": "Method",
