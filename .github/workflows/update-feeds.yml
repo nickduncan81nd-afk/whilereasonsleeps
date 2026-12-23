@@ -1,6 +1,6 @@
 name: Update feeds
 
-# Refreshes the three "While you were asleep" panels every hour, 7am to 11pm UK time,
+# Refreshes the "While you were asleep" panels every day, 0800 UK time,
 # checks the data, and publishes only if the check passes.
 on:
   schedule:
