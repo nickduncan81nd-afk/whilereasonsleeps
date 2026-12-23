@@ -1604,7 +1604,7 @@
     const t = Math.max(...ts);
     const mins = Math.max(0, Math.round((Date.now() - t) / 6e4));
     const ago = mins < 60 ? mins + ' min ago' : mins < 2880 ? Math.round(mins / 60) + ' h ago' : Math.round(mins / 1440) + ' days ago';
-    const state = mins <= 120 ? 'is-fresh' : mins <= 1440 ? 'is-aging' : 'is-stale';
+    const state = mins <= 1560 ? 'is-fresh' : mins <= 3000 ? 'is-aging' : 'is-stale'; // daily update: green within 26 h, amber within 50 h
     el.className = 'aw-fresh ' + state;
     const when = new Date(t).toLocaleString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     el.append(mk('span', 'aw-fresh-dot'), mk('span', '', 'Intelligence feed last updated '), mk('b', '', when + ' UK'), mk('span', 'aw-fresh-ago', ' · ' + ago));
