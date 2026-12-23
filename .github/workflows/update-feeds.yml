@@ -3,10 +3,10 @@ name: Update feeds
 # Refreshes the three "While you were asleep" panels every hour, 7am to 11pm UK time,
 # checks the data, and publishes only if the check passes.
 on:
-  # schedule:
+  schedule:
     # GitHub schedules run in UTC. This covers 7am-11pm UK in both winter and summer time.
-    # - cron: '13 6-22 * * *'
-    workflow_dispatch: {}   # the "Run workflow" button on the Actions tab
+    - cron: '3 8 * * *'
+  workflow_dispatch: {}   # the "Run workflow" button on the Actions tab
 
 permissions:
   contents: write   # commit the updated data
