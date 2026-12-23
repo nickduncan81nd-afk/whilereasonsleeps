@@ -410,7 +410,6 @@ a.aw-tk-item { text-decoration: none; }
 .aw-dlist a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 520px) { .aw-dbox { grid-column: 1; } .aw-dlist li { grid-template-columns: 1fr; gap: 2px; } }
 
-.aw-chip-deaths { border-color: color-mix(in srgb, var(--cds-chart-status-critical) 60%, transparent); }
 .aw-chip-deaths:hover, .aw-chip-deaths:focus-visible { border-color: var(--cds-chart-status-critical); outline: none; }
 .aw-chip-arrow { color: var(--color-fg-muted); font-size: 10px; }
 .aw-dbox { grid-column: 2; margin: 2px 0 6px; padding: 10px 12px 2px; border-left: 2px solid var(--cds-chart-status-critical); background: color-mix(in srgb, var(--cds-chart-status-critical) 5%, transparent); border-radius: 0 var(--cds-radius) var(--cds-radius) 0; }
