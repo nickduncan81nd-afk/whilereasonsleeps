@@ -85,6 +85,8 @@ button, select, input { font: inherit; color: inherit; }
 
 .wrs-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 20px 0 8px; margin-top: var(--cds-gap-md); border-top: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .wrs-foot a { color: var(--color-fg-muted); }
+.wrs-foot a.wrs-kofi { text-decoration: none; padding: 3px 12px; border: 1px solid var(--color-border-line); border-radius: 999px; transition: color .15s, border-color .15s; }
+.wrs-foot a.wrs-kofi:hover, .wrs-foot a.wrs-kofi:focus-visible { color: var(--color-fg); border-color: var(--color-fg-muted); }
 .wrs-noscript { padding: 16px; margin: 16px auto; max-width: 720px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
 
 .wrs-plate { padding: 14px 14px 16px; }
