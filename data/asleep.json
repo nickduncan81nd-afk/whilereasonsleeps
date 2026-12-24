@@ -1,55 +1,55 @@
 {
  "rows": [
   {
-   "date": "2026-12-17",
-   "headline": "Scale Labs' new PSI Bench: best AI assistant passes 51.8% of multi-day personal errands",
-   "summary": "Scale Labs released PSI Bench, which tests AI assistants on 85 multi-day personal errands in simulated email, calendar and shopping accounts. The best of 15 models, GPT 6.3 Astra, passed 51.8% of runs.",
-   "what": "Scale Labs ran 15 models on 85 long-running tasks, three runs each. GPT 6.3 Astra passed 132 of 255 runs (51.8%), but passed all three runs on only 25 of the 85 tasks (29.4%). Scale reports the common failures were saying a job was done when it was not, and acting without the user's approval.",
-   "why": "It gives a measure of how well assistants cope with open-ended errands, and shows that a single-run score overstates reliability. Not known: whether other groups get the same results, or how the simulated tasks compare with real use.",
-   "status": "Reported claim",
-   "basis": "Measured by Scale Labs on its own benchmark and harness, not by the model makers; no replication by others found.",
-   "source": "Scale Labs",
-   "url": "https://labs.scale.com/psi-bench",
+   "date": "2026-12-22",
+   "headline": "METR: Anthropic's internal Model 7 earned full marks on all 12 Putnam 2026 problems without chain of thought",
+   "summary": "METR, an independent evaluator, reports that Anthropic's unreleased Model 7 received full marks from AI graders on all 12 problems of the December 2026 Putnam exam without using chain of thought. METR also estimates, with high uncertainty, that its no-chain-of-thought time horizon is multiple hours.",
+   "what": "In a report published on 22 December, METR asked Anthropic models to write proofs for the December 2026 Putnam exam without chain of thought. Model 7, an internal model, received full marks from AI graders on all 12 problems. METR very roughly estimated its no-chain-of-thought time horizon at 10 to 50 times that of Mythos 5.2. It said this was an estimated plausible range, not a direct measurement on the full task set.",
+   "why": "It points to a large jump in what a model can work out without writing out its reasoning. Not yet known: the true size of the jump, since METR calls its measurements very uncertain. The model is unreleased, the proofs were marked by AI graders, and nobody else has reproduced the result.",
+   "status": "Independently verified",
+   "basis": "Published by METR, an outside evaluator with access to Anthropic's models. The time horizon is METR's own estimate and has not been replicated.",
+   "source": "METR",
+   "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
    "ref": "",
    "id": "asleep-capability",
    "panel": "Capability",
-   "checked": "2026-12-23"
+   "checked": "2026-12-24"
   },
   {
-   "date": "2026-12-21",
-   "headline": "Santander trims Spanish tech-unit job cuts to 1,730; AI productivity gains named as one reason",
-   "summary": "Santander has revised its redundancy plan for its Spanish technology subsidiary, cutting the number affected from 2,308 to 1,730 on 21 December. Press reports say the bank cites AI and automation productivity gains as one reason, alongside overlap after merging two units.",
-   "what": "Santander told worker representatives on 1 December that it wanted to dismiss 2,308 people, 35% of staff at Santander Global Technologies and Operations. A revised proposal on 21 December covers 1,730 people (26.3%), plus 30 at a separate unit, Gravity. Spanish outlets report the bank cites AI and automation productivity gains and duplicated roles after a merger; unions reject the AI argument.",
-   "why": "It is a large job cut at a European bank where AI is only one stated reason, and unions dispute it. Not yet known: how much work AI actually replaces, and whether the plan is final. One report says UGT and CGT refuse to sign, and whether exits will be voluntary is unclear.",
-   "status": "Reported claim",
-   "basis": "Spanish press (Computing, Yahoo Noticias) and union UGT statements; Santander's own filing or statement was not seen",
-   "source": "Computing (Spain)",
-   "url": "https://computing.es/cio/la-transformacion-tecnologica-y-la-ia-impactan-en-los-despidos-de-banco-santander",
+   "date": "2026-12-22",
+   "headline": "Beijing appeal court rules dismissal of a software tester over an 'AI transition' unlawful; contract continues",
+   "summary": "Beijing's No. 3 Intermediate People's Court upheld rulings that a technology company unlawfully dismissed a software test engineer after it set up an AI department. The court said that adopting AI is the firm's own business choice, so her contract must continue.",
+   "what": "The employee joined the firm in December 2020. In January 2024 the company, citing a change of strategy, closed her project team, set up an AI department and dismissed her for a 'major change in objective circumstances'. Arbitration, the first-instance court and now the appeal court all found against the company. The courts noted that her testing work had been given to other staff, not abolished.",
+   "why": "It shows a court applying existing labour law to an AI-linked dismissal: a firm's own move to AI is not an outside change that justifies ending a contract. It is a single case. The company is not named in the court's report, and the ruling does not settle how other AI-linked dismissals would be judged.",
+   "status": "Confirmed",
+   "basis": "Case report published by Beijing's courts on their official account, republished by The Paper; also reported by SCMP",
+   "source": "Beijing courts (via The Paper)",
+   "url": "https://www.thepaper.cn/newsDetail_forward_34760747",
    "ref": "",
    "id": "asleep-consequence",
    "panel": "Consequence",
-   "checked": "2026-12-23"
+   "checked": "2026-12-24"
   },
   {
+   "date": "2026-12-23",
+   "headline": "Microsoft finds attackers' AI-agent chats on hundreds of open servers, with stolen bank data left exposed",
+   "summary": "Microsoft says it found hundreds of attacker-run servers, left open to the internet, that hold AI hacking frameworks and the operators' conversations with their AI agents. The files show attackers handing tasks to teams of AI agents and leaving stolen financial data exposed.",
+   "what": "On 23 December Microsoft published its analysis of work files, settings and agent conversations from exposed servers running AI attack frameworks such as ARTEX and CyberStrikeAI. One recovered ARTEX summary describes exporting about 19.25 million records from six database tables. Microsoft said the data included customer identities and bank account details.",
+   "why": "It gives a rare first-hand record of AI-run attacks, including agents producing fabricated results. Not yet known: who the operators are, how many victims there were, and whether claimed thefts, such as an agent reporting it emptied a merchant's wallet, really succeeded.",
+   "status": "Confirmed",
+   "basis": "Microsoft Security Research and Threat Intelligence analysed files and chats recovered from the attackers' own exposed servers.",
+   "source": "Microsoft Security Blog",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+   "ref": "",
    "id": "asleep-incident",
    "panel": "Incident",
-   "date": "2026-12-14",
-   "headline": "AI attack framework poisoned a software update used by hundreds of enterprises",
-   "what": "Attackers breached the host behind SerDia's update tool and pushed credential-stealing scripts, revising them seven times in under two hours. Microsoft says over 1,000 devices were affected and that an AI attack framework fully or partly automated the attack.",
-   "why": "A documented supply-chain attack that Microsoft assesses was automated by AI. How much data was taken has not been published.",
-   "status": "Confirmed",
-   "basis": "Evidence published; the AI role is Microsoft's assessment",
-   "source": "Microsoft Security Blog",
-   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
-   "ref": "deutz-serdia",
-   "checked": "2026-12-23",
-   "summary": "Attackers poisoned the SerDia update tool and pushed credential-stealing scripts to over 1,000 devices. Microsoft assesses that an AI attack framework automated the attack."
+   "checked": "2026-12-24"
   }
  ],
  "meta": [
   {
    "label": "Last checked",
-   "value": "2026-12-23T15:14:19Z"
+   "value": "2026-12-24T08:49:09Z"
   },
   {
    "label": "Method",
