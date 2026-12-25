@@ -1,19 +1,19 @@
 {
  "rows": [
   {
-   "date": "2026-12-22",
-   "headline": "METR: Anthropic's internal Model 7 earned full marks on all 12 Putnam 2026 problems without chain of thought",
-   "summary": "METR, an independent evaluator, reports that Anthropic's unreleased Model 7 received full marks from AI graders on all 12 problems of the December 2026 Putnam exam without using chain of thought. METR also estimates, with high uncertainty, that its no-chain-of-thought time horizon is multiple hours.",
-   "what": "In a report published on 22 December, METR asked Anthropic models to write proofs for the December 2026 Putnam exam without chain of thought. Model 7, an internal model, received full marks from AI graders on all 12 problems. METR very roughly estimated its no-chain-of-thought time horizon at 10 to 50 times that of Mythos 5.2. It said this was an estimated plausible range, not a direct measurement on the full task set.",
-   "why": "It points to a large jump in what a model can work out without writing out its reasoning. Not yet known: the true size of the jump, since METR calls its measurements very uncertain. The model is unreleased, the proofs were marked by AI graders, and nobody else has reproduced the result.",
-   "status": "Independently verified",
-   "basis": "Published by METR, an outside evaluator with access to Anthropic's models. The time horizon is METR's own estimate and has not been replicated.",
-   "source": "METR",
-   "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+   "date": "2026-12-23",
+   "headline": "Ethereum Foundation's EthBench: top AI coding agent scores 68.5/100 on new Ethereum protocol tasks",
+   "summary": "The Ethereum Foundation released EthBench, a test of whether AI coding agents can implement new Ethereum protocol changes in real client software. Of 17 models tested, the highest overall score was 68.5 out of 100, by OpenAI's GPT-6.3 Astra.",
+   "what": "It sets agents 195 specifications for undeployed protocol changes across five Ethereum clients. A task counts as solved only if the code builds and passes the client's own tests and the hidden checks (51,612 in all). Press reports of the leaderboard say agents solved 95% of Small tasks but 22% of Large ones.",
+   "why": "It shows how far current agents get on new engineering work that is unlikely to be in their training data: most Large tasks remain unsolved. Not known: whether the code is fit to deploy, or whether anyone outside the Foundation can reproduce the runs.",
+   "status": "Confirmed",
+   "basis": "Benchmark published by the Ethereum Foundation; leaderboard scores taken from press reports of it, not seen directly. Not independently replicated.",
+   "source": "Ethereum Foundation blog (EF x AI)",
+   "url": "https://blog.ethereum.org/",
    "ref": "",
    "id": "asleep-capability",
    "panel": "Capability",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   {
    "date": "2026-12-22",
@@ -28,28 +28,28 @@
    "ref": "",
    "id": "asleep-consequence",
    "panel": "Consequence",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   {
-   "date": "2026-12-23",
-   "headline": "Microsoft finds attackers' AI-agent chats on hundreds of open servers, with stolen bank data left exposed",
-   "summary": "Microsoft says it found hundreds of attacker-run servers, left open to the internet, that hold AI hacking frameworks and the operators' conversations with their AI agents. The files show attackers handing tasks to teams of AI agents and leaving stolen financial data exposed.",
-   "what": "On 23 December Microsoft published its analysis of work files, settings and agent conversations from exposed servers running AI attack frameworks such as ARTEX and CyberStrikeAI. One recovered ARTEX summary describes exporting about 19.25 million records from six database tables. Microsoft said the data included customer identities and bank account details.",
-   "why": "It gives a rare first-hand record of AI-run attacks, including agents producing fabricated results. Not yet known: who the operators are, how many victims there were, and whether claimed thefts, such as an agent reporting it emptied a merchant's wallet, really succeeded.",
-   "status": "Confirmed",
-   "basis": "Microsoft Security Research and Threat Intelligence analysed files and chats recovered from the attackers' own exposed servers.",
-   "source": "Microsoft Security Blog",
-   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+   "date": "2026-12-24",
+   "headline": "PaperCut says AI-generated multi-step attacks are hitting internet-facing NG/MF print servers; fixes due 28 December",
+   "summary": "PaperCut says attackers are using complex, AI-generated multi-step attacks against NG/MF print management servers that can be reached from the internet. It says it is aware of targeted exploitation, and fixed versions are due on 28 December.",
+   "what": "In an advance notice dated 24 December, PaperCut said security intelligence groups and Anthropic's security research lab had briefed it that AI-generated multi-step attacks were being developed and used against NG/MF. Anthropic's researchers noticed the activity through their own detection and investigated. PaperCut says it is aware of targeted exploitation of internet-reachable servers.",
+   "why": "Print servers sit between internal and external networks, and PaperCut says attackers across the industry are using AI to reverse engineer patches. Not yet known: the CVEs, who is behind it, how many servers were hit and what was taken. The AI role is PaperCut relaying briefings.",
+   "status": "Reported claim",
+   "basis": "PaperCut's own advisory, relaying briefings from Anthropic and others; no CVEs, actor or forensic detail published yet",
+   "source": "PaperCut (vendor advisory)",
+   "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
    "ref": "",
    "id": "asleep-incident",
    "panel": "Incident",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   }
  ],
  "meta": [
   {
    "label": "Last checked",
-   "value": "2026-12-24T08:49:09Z"
+   "value": "2026-12-25T08:47:01Z"
   },
   {
    "label": "Method",
