@@ -1,19 +1,19 @@
 {
  "rows": [
   {
-   "date": "2026-12-23",
-   "headline": "Ethereum Foundation's EthBench: top AI coding agent scores 68.5/100 on new Ethereum protocol tasks",
-   "summary": "The Ethereum Foundation released EthBench, a test of whether AI coding agents can implement new Ethereum protocol changes in real client software. Of 17 models tested, the highest overall score was 68.5 out of 100, by OpenAI's GPT-6.3 Astra.",
-   "what": "It sets agents 195 specifications for undeployed protocol changes across five Ethereum clients. A task counts as solved only if the code builds and passes the client's own tests and the hidden checks (51,612 in all). Press reports of the leaderboard say agents solved 95% of Small tasks but 22% of Large ones.",
-   "why": "It shows how far current agents get on new engineering work that is unlikely to be in their training data: most Large tasks remain unsolved. Not known: whether the code is fit to deploy, or whether anyone outside the Foundation can reproduce the runs.",
-   "status": "Confirmed",
-   "basis": "Benchmark published by the Ethereum Foundation; leaderboard scores taken from press reports of it, not seen directly. Not independently replicated.",
-   "source": "Ethereum Foundation blog (EF x AI)",
-   "url": "https://blog.ethereum.org/",
+   "date": "2026-12-24",
+   "headline": "Claude Opus 5.6 scores 92.1% on DualEntry accounting benchmark, first of 39 models tested",
+   "summary": "DualEntry, an accounting software company, reports that Anthropic's Claude Opus 5.6 passed 93 of 101 tasks on its accounting benchmark, the top score among 39 models. The benchmark was written and run by DualEntry, not by an independent body.",
+   "what": "DualEntry published its results on 24 December. Claude Opus 5.6 scored 92.1% (93 of 101 tasks), 1.0 point ahead of Gemini 4 Neon and Gemini 4 Argon on 91.1%. Claude Opus 5.5 scored 82.2%. Answers are checked against reference answers written in advance, using fixed scoring rules rather than an AI grader. No customer data is used.",
+   "why": "This is a measured result on one company's own task set, and no independent body has repeated it. The lead over Gemini is one point. It does not show how the model would perform on a real company's accounts.",
+   "status": "Developer-reported",
+   "basis": "Benchmark written and run by DualEntry, an accounting software vendor; no independent replication found",
+   "source": "DualEntry, via Business Wire",
+   "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-claude-opus-5-6-091100971.html",
    "ref": "",
    "id": "asleep-capability",
    "panel": "Capability",
-   "checked": "2026-12-25"
+   "checked": "2026-12-26"
   },
   {
    "date": "2026-12-22",
@@ -28,28 +28,28 @@
    "ref": "",
    "id": "asleep-consequence",
    "panel": "Consequence",
-   "checked": "2026-12-25"
+   "checked": "2026-12-26"
   },
   {
-   "date": "2026-12-24",
-   "headline": "PaperCut says AI-generated multi-step attacks are hitting internet-facing NG/MF print servers; fixes due 28 December",
-   "summary": "PaperCut says attackers are using complex, AI-generated multi-step attacks against NG/MF print management servers that can be reached from the internet. It says it is aware of targeted exploitation, and fixed versions are due on 28 December.",
-   "what": "In an advance notice dated 24 December, PaperCut said security intelligence groups and Anthropic's security research lab had briefed it that AI-generated multi-step attacks were being developed and used against NG/MF. Anthropic's researchers noticed the activity through their own detection and investigated. PaperCut says it is aware of targeted exploitation of internet-reachable servers.",
-   "why": "Print servers sit between internal and external networks, and PaperCut says attackers across the industry are using AI to reverse engineer patches. Not yet known: the CVEs, who is behind it, how many servers were hit and what was taken. The AI role is PaperCut relaying briefings.",
-   "status": "Reported claim",
-   "basis": "PaperCut's own advisory, relaying briefings from Anthropic and others; no CVEs, actor or forensic detail published yet",
-   "source": "PaperCut (vendor advisory)",
-   "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
+   "date": "2026-12-25",
+   "headline": "Korea Customs says suspected AI-assisted hack may have exposed data of 860,000 travellers",
+   "summary": "South Korea's customs agency said on 25 December that a suspected AI-assisted attack on its online traveller declaration site may have exposed the personal data of about 860,000 people. It detected the unusual access on 22 December and blocked it.",
+   "what": "The Korea Customs Service says it found unusual access on 22 December that it judged to be a hack using AI, and blocked it. About 860,000 people's data, collected over roughly five years, may be exposed. That includes names, birth dates and the first three digits of passport numbers. The agency has notified those affected by KakaoTalk message.",
+   "why": "It is a government agency's own disclosure of a breach it links to AI. The agency has not said what evidence points to AI, who was behind it, or whether an AI agent acted on its own. The true scale of the leak is still being investigated. The intelligence service and the internet security agency are being asked to inspect the system.",
+   "status": "Under investigation",
+   "basis": "Korea Customs Service statement of 25 Dec as reported by Korea Times and Korean press; AI role is the agency's judgement",
+   "source": "Korea Times (citing Korea Customs Service)",
+   "url": "https://www.koreatimes.co.kr/economy/20261225/data-of-860000-people-may-have-been-exposed-in-ai-assisted-hack-of-s-korea-customs-declaration-site",
    "ref": "",
    "id": "asleep-incident",
    "panel": "Incident",
-   "checked": "2026-12-25"
+   "checked": "2026-12-26"
   }
  ],
  "meta": [
   {
    "label": "Last checked",
-   "value": "2026-12-25T08:47:01Z"
+   "value": "2026-12-26T08:35:47Z"
   },
   {
    "label": "Method",
