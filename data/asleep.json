@@ -1,55 +1,55 @@
 {
  "rows": [
   {
-   "date": "2026-12-24",
-   "headline": "Claude Opus 5.6 scores 92.1% on DualEntry accounting benchmark, first of 39 models tested",
-   "summary": "DualEntry, an accounting software company, reports that Anthropic's Claude Opus 5.6 passed 93 of 101 tasks on its accounting benchmark, the top score among 39 models. The benchmark was written and run by DualEntry, not by an independent body.",
-   "what": "DualEntry published its results on 24 December. Claude Opus 5.6 scored 92.1% (93 of 101 tasks), 1.0 point ahead of Gemini 4 Neon and Gemini 4 Argon on 91.1%. Claude Opus 5.5 scored 82.2%. Answers are checked against reference answers written in advance, using fixed scoring rules rather than an AI grader. No customer data is used.",
-   "why": "This is a measured result on one company's own task set, and no independent body has repeated it. The lead over Gemini is one point. It does not show how the model would perform on a real company's accounts.",
-   "status": "Developer-reported",
-   "basis": "Benchmark written and run by DualEntry, an accounting software vendor; no independent replication found",
-   "source": "DualEntry, via Business Wire",
-   "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-claude-opus-5-6-091100971.html",
+   "date": "2026-12-26",
+   "headline": "ProgramBench Pro: best AI agent rebuilt 37 open-source apps from scratch, matching 69% of tested use cases",
+   "summary": "Researchers tested 11 AI models on a new benchmark, ProgramBench Pro. Each model had eight hours to recreate 37 open-source apps without seeing their source code. The best, Claude Sonnet 5.5, handled 69 percent of the use cases tested.",
+   "what": "Agents could run and experiment with the original software, but had no source code or feature list. Claude Sonnet 5.5 led, handling an average of 69 percent of tested use cases at about $580 per app. GPT-6.1 Sol came close at $38 per app. Seven of the 11 models scored below 35 percent.",
+   "why": "It tests rebuilding working software from observed behaviour alone, which is harder than fixing code in an existing repository. Not yet known: whether others have repeated the results, or how the use cases were chosen and scored. The clones still get details wrong.",
+   "status": "Reported claim",
+   "basis": "Benchmark authors' own results as reported by The Decoder; I did not see the primary paper and found no independent replication",
+   "source": "The Decoder",
+   "url": "https://the-decoder.com/researchers-test-ai-agents-on-cloning-popular-open-source-software-without-source-code/",
    "ref": "",
    "id": "asleep-capability",
    "panel": "Capability",
-   "checked": "2026-12-26"
-  },
-  {
-   "date": "2026-12-22",
-   "headline": "Beijing appeal court rules dismissal of a software tester over an 'AI transition' unlawful; contract continues",
-   "summary": "Beijing's No. 3 Intermediate People's Court upheld rulings that a technology company unlawfully dismissed a software test engineer after it set up an AI department. The court said that adopting AI is the firm's own business choice, so her contract must continue.",
-   "what": "The employee joined the firm in December 2020. In January 2024 the company, citing a change of strategy, closed her project team, set up an AI department and dismissed her for a 'major change in objective circumstances'. Arbitration, the first-instance court and now the appeal court all found against the company. The courts noted that her testing work had been given to other staff, not abolished.",
-   "why": "It shows a court applying existing labour law to an AI-linked dismissal: a firm's own move to AI is not an outside change that justifies ending a contract. It is a single case. The company is not named in the court's report, and the ruling does not settle how other AI-linked dismissals would be judged.",
-   "status": "Confirmed",
-   "basis": "Case report published by Beijing's courts on their official account, republished by The Paper; also reported by SCMP",
-   "source": "Beijing courts (via The Paper)",
-   "url": "https://www.thepaper.cn/newsDetail_forward_34760747",
-   "ref": "",
-   "id": "asleep-consequence",
-   "panel": "Consequence",
-   "checked": "2026-12-26"
+   "checked": "2026-12-27"
   },
   {
    "date": "2026-12-25",
-   "headline": "Korea Customs says suspected AI-assisted hack may have exposed data of 860,000 travellers",
-   "summary": "South Korea's customs agency said on 25 December that a suspected AI-assisted attack on its online traveller declaration site may have exposed the personal data of about 860,000 people. It detected the unusual access on 22 December and blocked it.",
-   "what": "The Korea Customs Service says it found unusual access on 22 December that it judged to be a hack using AI, and blocked it. About 860,000 people's data, collected over roughly five years, may be exposed. That includes names, birth dates and the first three digits of passport numbers. The agency has notified those affected by KakaoTalk message.",
-   "why": "It is a government agency's own disclosure of a breach it links to AI. The agency has not said what evidence points to AI, who was behind it, or whether an AI agent acted on its own. The true scale of the leak is still being investigated. The intelligence service and the internet security agency are being asked to inspect the system.",
-   "status": "Under investigation",
-   "basis": "Korea Customs Service statement of 25 Dec as reported by Korea Times and Korean press; AI role is the agency's judgement",
-   "source": "Korea Times (citing Korea Customs Service)",
-   "url": "https://www.koreatimes.co.kr/economy/20261225/data-of-860000-people-may-have-been-exposed-in-ai-assisted-hack-of-s-korea-customs-declaration-site",
+   "headline": "Bank Hapoalim approves voluntary exit plan for 600 more jobs by 2028, citing AI among its reasons",
+   "summary": "Israel's Bank Hapoalim announced a second voluntary retirement plan covering 600 posts by the end of 2028. It linked the plan to its AI and operational-efficiency initiatives, and the staff union has threatened industrial action.",
+   "what": "On 25 December the bank said its board had approved a further efficiency plan, based on voluntary retirement, covering 600 posts by the end of 2028. It said this followed other AI and efficiency initiatives. It also said 850 staff, about 10% of its employees, will leave voluntarily by the end of 2026, against an original target of 770. It expects the new plan to save about 300 million shekels a year before tax.",
+   "why": "A large bank is tying staff reductions partly to AI. These are voluntary exits, not dismissals, and AI is named alongside wider efficiency measures. The announcement does not say how much of the saving comes from AI. Whether 600 people will actually leave is not yet known.",
+   "status": "Reported claim",
+   "basis": "Bank's announcement as quoted by i24NEWS (Hebrew); I did not see the stock-exchange filing itself",
+   "source": "i24NEWS",
+   "url": "https://i24news.tv/he/news/economic/bank-hapoalim-efficiency-plan-1450-employees",
+   "ref": "",
+   "id": "asleep-consequence",
+   "panel": "Consequence",
+   "checked": "2026-12-27"
+  },
+  {
+   "date": "2026-12-26",
+   "headline": "Orlando Health says it has contained a cyberattack it blames on the AI hacking tool Artex",
+   "summary": "Orlando Health, a Florida hospital group, took IT systems offline on 20 December after a cyberattack. It now says the attack was by Artex, an AI-enabled hacking tool, and on 26 December said it believed the incident was contained.",
+   "what": "Orlando Health took select IT systems offline on the evening of 20 December. On 24 December it publicly named Artex, an AI-enabled hacking tool, and said it was working with outside experts to restore systems. Local reports say staff went back to pen and paper. Press coverage of its 26 December update says it believes the incident is contained.",
+   "why": "It is a hospital group naming an AI hacking tool as the cause of care disruption. Orlando Health has not said how the attackers got in, how Artex was used, or whether patient or staff data was taken. The AI role rests on its own attribution.",
+   "status": "Confirmed",
+   "basis": "Orlando Health's own notice names the attack and tool; no technical evidence of the AI's role has been published",
+   "source": "Orlando Health (updates page)",
+   "url": "https://www.orlandohealth.com/updates",
    "ref": "",
    "id": "asleep-incident",
    "panel": "Incident",
-   "checked": "2026-12-26"
+   "checked": "2026-12-27"
   }
  ],
  "meta": [
   {
    "label": "Last checked",
-   "value": "2026-12-26T08:35:47Z"
+   "value": "2026-12-27T08:37:51Z"
   },
   {
    "label": "Method",
