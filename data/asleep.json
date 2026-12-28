@@ -13,7 +13,7 @@
    "ref": "",
    "id": "asleep-capability",
    "panel": "Capability",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   {
    "date": "2026-12-25",
@@ -28,28 +28,28 @@
    "ref": "",
    "id": "asleep-consequence",
    "panel": "Consequence",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   {
-   "date": "2026-12-26",
-   "headline": "Orlando Health says it has contained a cyberattack it blames on the AI hacking tool Artex",
-   "summary": "Orlando Health, a Florida hospital group, took IT systems offline on 20 December after a cyberattack. It now says the attack was by Artex, an AI-enabled hacking tool, and on 26 December said it believed the incident was contained.",
-   "what": "Orlando Health took select IT systems offline on the evening of 20 December. On 24 December it publicly named Artex, an AI-enabled hacking tool, and said it was working with outside experts to restore systems. Local reports say staff went back to pen and paper. Press coverage of its 26 December update says it believes the incident is contained.",
-   "why": "It is a hospital group naming an AI hacking tool as the cause of care disruption. Orlando Health has not said how the attackers got in, how Artex was used, or whether patient or staff data was taken. The AI role rests on its own attribution.",
+   "date": "2026-12-27",
+   "headline": "Singapore police and CSA say recent data breaches involved AI attack frameworks, mainly ARTEX",
+   "summary": "Singapore's police and national cyber agency say a recent run of data breaches at local organisations involved AI-driven attack tools, particularly one called ARTEX. They believe the tools were run by people based overseas.",
+   "what": "In a joint advisory on 27 December 2026, the Singapore Police Force and the Cyber Security Agency said their investigations found criminals had used agentic offensive frameworks, which link AI models and agents to hacking tools. ARTEX was used in particular, and CyberStrikeAI and Cairn were named as other examples. Police have asked foreign law enforcement for help.",
+   "why": "This is an official finding that AI attack tools were used in real breaches in Singapore, not just a vendor's claim. Press reports of the advisory say it names no victims, gives no victim counts and announces no arrests, and that investigations continue.",
    "status": "Confirmed",
-   "basis": "Orlando Health's own notice names the attack and tool; no technical evidence of the AI's role has been published",
-   "source": "Orlando Health (updates page)",
-   "url": "https://www.orlandohealth.com/updates",
+   "basis": "Joint advisory from the Singapore Police Force and the Cyber Security Agency, based on their own investigations",
+   "source": "Cyber Security Agency of Singapore",
+   "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/",
    "ref": "",
    "id": "asleep-incident",
    "panel": "Incident",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   }
  ],
  "meta": [
   {
    "label": "Last checked",
-   "value": "2026-12-27T08:37:51Z"
+   "value": "2026-12-28T08:54:44Z"
   },
   {
    "label": "Method",
