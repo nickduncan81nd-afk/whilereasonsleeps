@@ -13,22 +13,22 @@
    "ref": "",
    "id": "asleep-capability",
    "panel": "Capability",
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
-   "date": "2026-12-29",
-   "headline": "Delhi High Court voids a trial court judgment it found was written with AI without proper checks",
-   "summary": "The Delhi High Court has set aside a ₹1.08 crore decree against Akasa Air's operator. It concluded that a commercial court used AI to write its judgment without proper application of mind, and said a human judge must stay in the loop and verify AI output.",
-   "what": "In a judgment uploaded on 29 December, Justices Prathiba M Singh and Dinesh Bhatt set aside a commercial court's February verdict against SNV Aviation, which operates Akasa Air. They said the same precedents were paraphrased inconsistently, which pointed to AI use without checks. A new commercial court will rehear the case, and the observations go to district judges.",
-   "why": "It shows AI use inside a court having a direct legal consequence, and it sets guidance for Delhi's trial courts. Not known: which tool was used. The High Court inferred AI use from the text, and no explanation from the trial judge has been reported.",
+   "date": "2026-12-30",
+   "headline": "US judge refuses to reinstate 25 Meta staff who say AI tools skewed layoff selection",
+   "summary": "A US federal judge on 30 December declined to order Meta to reinstate 25 former employees who say AI tools were used to pick them for the May layoffs. The judge found they had not shown that leave, rather than performance criteria, led to their selection; Meta denies wrongdoing and says human managers decided.",
+   "what": "Judge William Orrick, sitting in Oakland, California, denied a preliminary injunction on 30 December. The workers say AI-based scores marked down people on medical or family leave. The judge said they had not shown Meta targeted them because of leave, nor shown irreparable harm. In May Meta told nearly 8,000 staff, about 10%, that they would lose their jobs as it expanded AI investment.",
+   "why": "It is one of the first court tests of whether AI scoring tools can shape who is laid off. This was an interim ruling only: the claims go to private arbitration, and the judge has not decided whether AI was used. Reports say he found the record more nuanced than Meta first suggested.",
    "status": "Confirmed",
-   "basis": "Reported by Bar and Bench and Deccan Herald; we have not read the judgment text itself",
-   "source": "Bar and Bench",
-   "url": "https://www.barandbench.com/news/litigation/delhi-high-court-sets-aside-108-crore-decree-against-akasa-air-after-trial-court-used-ai",
+   "basis": "Reported by Investing.com and other outlets citing the judge's 21-page order; I did not see the court order itself.",
+   "source": "Investing.com (via wpnews)",
+   "url": "https://wpnews.pro/news/us-judge-rejects-bid-to-reinstate-meta-workers-in-ai-bias-case",
    "ref": "",
    "id": "asleep-consequence",
    "panel": "Consequence",
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "date": "2026-12-29",
@@ -43,13 +43,13 @@
    "ref": "",
    "id": "asleep-incident",
    "panel": "Incident",
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   }
  ],
  "meta": [
   {
    "label": "Last checked",
-   "value": "2026-12-30T08:48:06Z"
+   "value": "2026-12-31T08:46:10Z"
   },
   {
    "label": "Method",
