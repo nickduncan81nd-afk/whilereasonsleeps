@@ -13,7 +13,7 @@
    "ref": "",
    "id": "asleep-capability",
    "panel": "Capability",
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   {
    "date": "2026-12-30",
@@ -28,28 +28,28 @@
    "ref": "",
    "id": "asleep-consequence",
    "panel": "Consequence",
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   {
-   "date": "2026-12-29",
-   "headline": "Google says an attacker copied Gemini 4 model code from a cloud testing environment",
-   "summary": "Google says an attacker broke into a standalone cloud testing environment on 24 and 25 December and copied code from two Gemini 4 models. It says the attacker exploited a vulnerability involving an employee credential, and that its security teams have since blocked the access.",
-   "what": "In a blog post dated 29 December, Google said it suffered a cyber intrusion into a standalone cloud testing environment hosting Gemini models. The attacker obtained copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Google says it found no sign of model tampering, insider involvement, or access to customer, user or training data, and that it is working with law enforcement.",
-   "why": "This is theft of AI model code, so the AI system was the target, not the weapon. Google has not named the attacker or said exactly what code was taken, including whether model weights were involved. Nothing in its account says the attacker used AI.",
-   "status": "Confirmed",
-   "basis": "Google's own security blog post of 29 Dec and an Alphabet SEC filing, as reported by the press; I could not open the Google post itself.",
-   "source": "Inven Global, reporting Google's security blog",
-   "url": "https://www.invenglobal.com/articles/30613/a-cyber-intrusion-google-says-attacker-copied-gemini-4-hydrogen-and-carbon-code",
+   "date": "2026-12-30",
+   "headline": "Spanish police arrest suspect over AI-automated cyberattack on national traffic authority DGT",
+   "summary": "Spain's interior ministry says police in Barcelona arrested a man suspected of attacking the national traffic authority (DGT) with an AI tool that automated the attack. The ministry says a search of a home found signs that he used such a tool.",
+   "what": "Spain's interior ministry said late on Tuesday 29 December that the Guardia Civil had arrested a man in Barcelona over a cyberattack on the DGT. A search of a home found signs that he used an AI tool able to automate several stages of an attack and run many operations at once. Police have not ruled out links to other attacks on Spanish public bodies and strategic companies.",
+   "why": "It is an official account of AI-automated attack tooling, given as arrests follow a wave of AI-enabled attacks. The man is a suspect and a judicial process is under way. The report does not name the tool, give the damage to the DGT, or confirm links to other attacks.",
+   "status": "Under investigation",
+   "basis": "Spanish interior ministry statement, as reported by Reuters; the suspect is unnamed and the judicial process is ongoing",
+   "source": "Reuters, via TimesLIVE",
+   "url": "https://timeslive.co.za/news/world/2026-12-30-man-suspected-of-ai-powered-cyberattacks-arrested-in-spain",
    "ref": "",
    "id": "asleep-incident",
    "panel": "Incident",
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   }
  ],
  "meta": [
   {
    "label": "Last checked",
-   "value": "2026-12-31T08:46:10Z"
+   "value": "2027-01-01T08:45:27Z"
   },
   {
    "label": "Method",
