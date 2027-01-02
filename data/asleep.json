@@ -13,22 +13,22 @@
    "ref": "",
    "id": "asleep-capability",
    "panel": "Capability",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   {
-   "date": "2026-12-30",
-   "headline": "US judge refuses to reinstate 25 Meta staff who say AI tools skewed layoff selection",
-   "summary": "A US federal judge on 30 December declined to order Meta to reinstate 25 former employees who say AI tools were used to pick them for the May layoffs. The judge found they had not shown that leave, rather than performance criteria, led to their selection; Meta denies wrongdoing and says human managers decided.",
-   "what": "Judge William Orrick, sitting in Oakland, California, denied a preliminary injunction on 30 December. The workers say AI-based scores marked down people on medical or family leave. The judge said they had not shown Meta targeted them because of leave, nor shown irreparable harm. In May Meta told nearly 8,000 staff, about 10%, that they would lose their jobs as it expanded AI investment.",
-   "why": "It is one of the first court tests of whether AI scoring tools can shape who is laid off. This was an interim ruling only: the claims go to private arbitration, and the judge has not decided whether AI was used. Reports say he found the record more nuanced than Meta first suggested.",
-   "status": "Confirmed",
-   "basis": "Reported by Investing.com and other outlets citing the judge's 21-page order; I did not see the court order itself.",
-   "source": "Investing.com (via wpnews)",
-   "url": "https://wpnews.pro/news/us-judge-rejects-bid-to-reinstate-meta-workers-in-ai-bias-case",
+   "date": "2027-01-01",
+   "headline": "Telangana High Court bars officials from using AI to decide land rights, after quashing a collector's orders",
+   "summary": "India's Telangana High Court has issued guidelines barring officials from using AI to decide people's rights or penalties. This followed the court setting aside land-dispute orders by a district collector that it found appeared to be AI-drafted.",
+   "what": "Justice N.V. Shravan Kumar set aside land-dispute orders by the Jangaon district collector after landowners alleged AI had been used; the collector denied this. The guidelines, reported on 1 January, allow AI only for language, summaries and preliminary research. They make the approving officer responsible for any order and bar uploading confidential records to AI platforms.",
+   "why": "A court has set limits on AI in government decisions that affect people's property. Not yet clear: whether the ruling will be appealed, how the court established AI use given the collector's denial, and whether other courts will follow.",
+   "status": "Reported claim",
+   "basis": "Several Indian news outlets report the judgment; I did not see the judgment text itself",
+   "source": "Deccan Chronicle",
+   "url": "https://deccanchronicle.com/southern-states/telangana/telangana-hc-bars-officials-from-using-ai-to-decide-property-legal-rights-2019256",
    "ref": "",
    "id": "asleep-consequence",
    "panel": "Consequence",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   {
    "date": "2026-12-30",
@@ -43,13 +43,13 @@
    "ref": "",
    "id": "asleep-incident",
    "panel": "Incident",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   }
  ],
  "meta": [
   {
    "label": "Last checked",
-   "value": "2027-01-01T08:45:27Z"
+   "value": "2027-01-02T08:36:21Z"
   },
   {
    "label": "Method",
